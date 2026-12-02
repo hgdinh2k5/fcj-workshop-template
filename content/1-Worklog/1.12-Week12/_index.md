@@ -1,57 +1,28 @@
 ---
-title: "Week 12 Worklog"
-date: 2024-01-01
-weight: 2
-chapter: false
-pre: " <b> 1.12. </b> "
+title : "Week 12 Worklog"
+date : 2026-12-18
+weight : 12
+chapter : false
+pre : " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 12 Objectives:
+* Configure an automated build and deployment pipeline to publish the bilingual (English & Vietnamese) Hugo Workshop website onto **GitHub Pages**.
+* Audit all static asset paths, architecture diagrams, language-switcher links, and downloadable configuration files on the live public site.
+* Conduct peer reviews and gather feedback from FCAJ mentors and teammates regarding the clarity and accuracy of the PulseFit deployment guide.
+* Refine documentation formatting and add a practical Troubleshooting section based on review findings.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
-
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+### Tasks Carried Out This Week:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Review Week 11 worklog progress with FCAJ mentors.<br>- Update `baseURL`, author metadata, and bilingual navigation settings in Hugo's `config.toml` in preparation for public hosting. | 14/12/2026 | 14/12/2026 | [Hugo Host on GitHub Pages](https://gohugo.io/hosting-and-deployment/hosting-on-github/) |
+| 3 | - Configure a GitHub Actions workflow to build the Hugo Extended site and deploy automatically to **GitHub Pages** upon pushes to the main branch.<br>- Inspect the live Workshop site: verify architecture diagram rendering, code block formatting, and download links (`Dockerfile`, `deploy.yml`, `task-definition.json`, `infrastructure.yaml`). | 15/12/2026 | 15/12/2026 | [GitHub Pages Documentation](https://docs.github.com/en/pages) |
+| 4 | - Conduct peer reviews with FCAJ team members: have peers follow the Workshop guide step-by-step to validate clarity and accuracy across CLI commands, VPC/Security Group configurations, and ECS Task Definitions. | 16/12/2026 | 16/12/2026 | [FCAJ Workshop Review Checklist](https://cloudjourney.awsstudygroup.com/) |
+| 5 | - Consolidate feedback from mentors and peer review sessions:<br>  + Add a **Troubleshooting** section covering common deployment pitfalls (ALB health check port mismatches, IAM permissions for pulling ECR images, and Security Group rules to RDS MySQL).<br>  + Standardize `notice` callout blocks and align technical terminology across English and Vietnamese pages. | 17/12/2026 | 17/12/2026 | [AWS Study Group - Workshop Standards](https://cloudjourney.awsstudygroup.com/) |
+| 6 | - Push all finalized revisions to GitHub, confirm a green GitHub Pages deployment build, and verify responsiveness across both desktop and mobile browsers.<br>- Sync bilingual Worklog entries from Week 1 through Week 12 on the live site. | 18/12/2026 | 18/12/2026 | [FCAJ Workshop Repository](https://cloudjourney.awsstudygroup.com/) |
 
 ### Week 12 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* **Live Workshop Website Published on GitHub Pages:** Automated the Hugo build and deployment workflow, serving the bilingual Workshop site publicly with all images, syntax-highlighted snippets, and attachment links functioning properly.
+* **Improved Guide Clarity Through Peer Review:** Identified and resolved potential ambiguities in networking setup, IAM role policies, and environment variable mappings based on hands-on teammate walkthroughs.
+* **Added Practical Troubleshooting Guidance:** Documented real-world issues encountered while deploying Spring Boot onto Amazon ECS Fargate and RDS MySQL, enabling readers to diagnose and resolve common errors independently.
+* **Full Bilingual & Worklog Synchronization:** Verified 1-to-1 content parity between English and Vietnamese across all Workshop sections and weekly worklogs up to Week 12.

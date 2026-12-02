@@ -1,59 +1,29 @@
 ---
-title: "Worklog Tuần 3"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.3. </b> "
+title : "Worklog Tuần 3"
+date : 2026-10-16
+weight : 3
+chapter : false
+pre : " <b> 1.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 3:
+* Nắm vững kiến thức nền tảng về mạng ảo trên đám mây AWS thông qua dịch vụ Amazon VPC.
+* Hiểu rõ cách phân chia mạng con (Public Subnet, Private Subnet), cơ chế định tuyến lưu lượng qua Internet Gateway và NAT Gateway.
+* Phân biệt và cấu hình hai lớp bảo mật mạng gồm Security Group và Network ACL (NACL).
+* Thành thạo quản lý định danh và phân quyền truy cập tài nguyên bằng AWS IAM (Users, Groups, Policies, Roles) theo nguyên tắc đặc quyền tối thiểu.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
-
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+### Các công việc triển khai trong tuần này:
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Trao đổi cùng nhóm FCAJ để rà soát nội dung Worklog Tuần 2.<br>- Tìm hiểu tổng quan về Amazon VPC: không gian địa chỉ IP (CIDR Block), Default VPC vs. Custom VPC và cách phân bổ Subnet theo Availability Zone. | 12/10/2026 | 12/10/2026 | [AWS Study Group - Giới thiệu Amazon VPC](https://cloudjourney.awsstudygroup.com/) |
+| 3 | - Nghiên cứu cơ chế định tuyến và kết nối Internet trong VPC:<br>  + **Internet Gateway (IGW):** Cấp quyền truy cập Internet hai chiều cho Public Subnet.<br>  + **NAT Gateway:** Cho phép tài nguyên trong Private Subnet kết nối ra ngoài (tải bản vá, gọi API) mà vẫn chặn truy cập từ Internet vào.<br>  + **Route Table:** Cấu hình bảng định tuyến cho từng loại Subnet. | 13/10/2026 | 13/10/2026 | [Tài liệu Amazon VPC Routing](https://docs.aws.amazon.com/vpc/) |
+| 4 | - Tìm hiểu các lớp bảo mật mạng trong VPC:<br>  + **Security Group (Stateful):** Kiểm soát lưu lượng ở cấp độ Instance.<br>  + **Network ACL (Stateless):** Kiểm soát lưu lượng ở cấp độ Subnet với quy tắc Allow/Deny.<br>- Tìm hiểu thêm về VPC Peering và VPC Endpoints để kết nối nội bộ giữa các dịch vụ AWS không đi qua Internet công cộng. | 14/10/2026 | 14/10/2026 | [AWS Study Group - Bảo mật VPC](https://cloudjourney.awsstudygroup.com/) |
+| 5 | - Nghiên cứu chuyên sâu về dịch vụ AWS IAM:<br>  + Cấu trúc JSON của IAM Policy (Effect, Action, Resource, Condition).<br>  + Phân biệt Managed Policy và Inline Policy.<br>  + Cơ chế **IAM Role** cấp quyền tạm thời cho các dịch vụ AWS (EC2, ECS) thay vì lưu cứng Access Key trong mã nguồn. | 15/10/2026 | 15/10/2026 | [Tài liệu hướng dẫn AWS IAM](https://docs.aws.amazon.com/iam/) |
+| 6 | - Thực hành triển khai kiến trúc mạng hoàn chỉnh trên AWS:<br>  + Khởi tạo Custom VPC (`10.0.0.0/16`) gồm 2 Public Subnet và 2 Private Subnet trên 2 Availability Zone.<br>  + Tạo Internet Gateway, NAT Gateway và cấu hình Route Table tương ứng.<br>  + Triển khai Bastion Host ở Public Subnet để SSH gián tiếp vào EC2 Instance nằm trong Private Subnet.<br>  + Tạo IAM Role gắn vào EC2 để truy vấn tài nguyên AWS qua CLI mà không cần cấu hình Access Key.<br>- Dọn dẹp toàn bộ tài nguyên (xóa NAT Gateway, giải phóng Elastic IP, Terminate EC2, xóa VPC) để tránh phát sinh chi phí. | 16/10/2026 | 16/10/2026 | [AWS Study Group - Lab VPC & Bastion Host](https://cloudjourney.awsstudygroup.com/) |
 
 ### Kết quả đạt được tuần 3:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* **Thiết kế được kiến trúc mạng tách lớp trên Amazon VPC:** Nắm vững cách tổ chức hạ tầng mạng chuẩn thực tế bằng việc tách biệt tầng giao tiếp công khai (Public Subnet) và tầng xử lý ứng dụng/cơ sở dữ liệu nội bộ (Private Subnet) trải trên nhiều Availability Zone để tăng tính sẵn sàng cao.
+* **Cấu hình thuần thục định tuyến & cổng kết nối:** Biết cách thiết lập Internet Gateway, NAT Gateway và chỉnh sửa Route Table để kiểm soát chính xác luồng dữ liệu ra/vào từng phân vùng mạng.
+* **Áp dụng đúng mô hình bảo mật nhiều lớp:** Phân biệt rõ cơ chế hoạt động Stateful của Security Group và Stateless của NACL, thiết lập quy tắc chỉ mở đúng các cổng cần thiết (SSH, HTTP/HTTPS) và giới hạn nguồn IP truy cập.
+* **Quản trị phân quyền an toàn với AWS IAM:** Đọc hiểu và viết được các IAM Policy cơ bản; áp dụng thành công IAM Role cho EC2 Instance nhằm loại bỏ rủi ro lộ thông tin xác thực tĩnh (`Access Key` / `Secret Key`).
+* **Thực hành triển khai và dọn dẹp hạ tầng chuẩn xác:** Hoàn thành bài lab dựng VPC đa vùng sẵn sàng, kết nối thành công qua Bastion Host và chủ động xóa NAT Gateway cùng Elastic IP ngay sau khi thực hành để đảm bảo không phát sinh chi phí ngoài dự kiến.

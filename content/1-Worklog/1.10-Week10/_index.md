@@ -1,57 +1,28 @@
 ---
-title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
-chapter: false
-pre: " <b> 1.10. </b> "
+title : "Week 10 Worklog"
+date : 2026-12-04
+weight : 10
+chapter : false
+pre : " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 10 Objectives:
+* Build a fully automated CI/CD pipeline for the PulseFit project repository from GitHub Actions to Amazon ECR and Amazon ECS Fargate using keyless OIDC authentication.
+* Harden edge security and traffic routing by integrating AWS WAF and Amazon Route 53 with the Application Load Balancer (ALB).
+* Configure centralized operational monitoring, automated alerting (Amazon CloudWatch), and API governance auditing (AWS CloudTrail) for the project environment.
+* Execute end-to-end integration testing across the Flutter mobile app, Thymeleaf Web Admin Portal, and cloud-hosted Spring Boot REST APIs.
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
-
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+### Tasks Carried Out This Week:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Review Week 9 ECS Fargate and RDS MySQL deployment milestones with FCAJ mentors.<br>- Configure an IAM OIDC Identity Provider and a scoped IAM Role for the PulseFit GitHub repository to enable keyless automated deployments. | 30/11/2026 | 30/11/2026 | [AWS Study Group - GitHub OIDC & ECS](https://cloudjourney.awsstudygroup.com/) |
+| 3 | - Finalize `.github/workflows/deploy.yml` to run Maven unit tests, build the Multi-stage Docker image, push tagged artifacts to Amazon ECR, and update the ECS Fargate Service.<br>- Push a test commit to the main branch and verify zero-downtime Rolling Updates behind the ALB. | 01/12/2026 | 01/12/2026 | [GitHub Actions & Amazon ECS Docs](https://docs.aws.amazon.com/ecs/) |
+| 4 | - Strengthen edge protection and DNS routing:<br>  + Create an **AWS WAF Web ACL** (enabling SQLi, XSS managed rule groups, and rate-based throttling) and associate it with the Application Load Balancer.<br>  + Configure **Amazon Route 53** DNS records pointing to the ALB endpoint.<br>  + Set up CloudWatch Alarms for Fargate CPU/Memory thresholds and audit API calls in **AWS CloudTrail**. | 02/12/2026 | 02/12/2026 | [AWS WAF & Route 53 Documentation](https://docs.aws.amazon.com/waf/) |
+| 5 | - Conduct end-to-end full-stack integration testing:<br>  + Connect the **Flutter** mobile application and **Web Admin Portal** to the live AWS endpoint.<br>  + Validate core workflows: JWT authentication, membership package management, dynamic QR code check-in/check-out, VNPay Sandbox payment callbacks, and real-time log inspection in CloudWatch Logs Insights. | 03/12/2026 | 03/12/2026 | [AWS Study Group - Workshop Verification](https://cloudjourney.awsstudygroup.com/) |
+| 6 | - Begin authoring the bilingual (English & Vietnamese) Workshop website using Hugo (`FCAJ-workshop-template`):<br>  + Finalize the official AWS Architecture Diagram (`ap-southeast-2` region) with clearly numbered data and deployment flows.<br>  + Draft the Homepage, Section 1 (Introduction & Architecture), and Section 2 (Network & Security Preparation), previewing locally via `hugo server -D`. | 04/12/2026 | 04/12/2026 | [FCAJ Workshop Template Guide](https://cloudjourney.awsstudygroup.com/) |
 
 ### Week 10 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+* **Automated Project CI/CD Pipeline Operational:** Every push to the main branch now automatically triggers unit testing, Docker image packaging to Amazon ECR, and rolling deployments on Amazon ECS Fargate secured via OIDC federation.
+* **Multi-Layered Edge & Governance Protection:** Safeguarded public endpoints using AWS WAF Web ACLs and Route 53 routing while maintaining continuous visibility into performance metrics and API activity through CloudWatch and CloudTrail.
+* **Full-Stack Cloud Integration Verified:** Confirmed seamless communication between the Flutter mobile app, Thymeleaf Web Admin Portal, Spring Boot REST APIs, and RDS MySQL 8.0 on AWS across authentication, QR check-in, and payment workflows.
+* **Bilingual Workshop Documentation Underway:** Completed the standardized AWS architecture diagram and initial chapters of the Hugo Workshop guide, establishing a solid foundation for finalizing all technical walkthroughs in the remaining weeks.

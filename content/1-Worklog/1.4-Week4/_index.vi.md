@@ -1,59 +1,29 @@
 ---
-title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.4. </b> "
+title : "Worklog Tuần 4"
+date : 2026-10-23
+weight : 4
+chapter : false
+pre : " <b> 1.4. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 4:
+* Nắm vững kiến thức về lưu trữ đối tượng (Object Storage) trên đám mây và thực hành quản lý dữ liệu, phân quyền với Amazon S3.
+* Hiểu rõ kiến trúc cơ sở dữ liệu quan hệ được quản lý hoàn toàn (Managed Relational Database) thông qua dịch vụ Amazon RDS (MySQL).
+* Áp dụng cơ chế bảo mật thông tin nhạy cảm (mật khẩu cơ sở dữ liệu, khóa bí mật) bằng AWS Secrets Manager thay cho việc lưu cứng trong file cấu hình.
+* Thực hành triển khai Amazon RDS trong Private Subnet, kết nối kiểm thử từ EC2 và dọn dẹp tài nguyên đúng quy trình.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
-
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+### Các công việc triển khai trong tuần này:
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | - Trao đổi cùng nhóm FCAJ để rà soát nội dung Worklog Tuần 3 về VPC và IAM.<br>- Tìm hiểu tổng quan về Amazon S3: khái niệm Bucket, Object, các lớp lưu trữ (S3 Standard, S3 Intelligent-Tiering, S3 Glacier), cơ chế quản lý phiên bản (Versioning) và mã hóa dữ liệu. | 19/10/2026 | 19/10/2026 | [AWS Study Group - Giới thiệu Amazon S3](https://cloudjourney.awsstudygroup.com/) |
+| 3 | - Nghiên cứu cơ chế kiểm soát truy cập trên S3: Block Public Access, Bucket Policy, cấu hình CORS và quy tắc vòng đời dữ liệu (Lifecycle Rules).<br>- Thực hành thao tác với S3 qua AWS CLI (`aws s3 mb`, `aws s3 cp`, `aws s3 sync`) và thử nghiệm triển khai Static Website Hosting trên S3. | 20/10/2026 | 20/10/2026 | [Tài liệu hướng dẫn Amazon S3](https://docs.aws.amazon.com/s3/) |
+| 4 | - Tìm hiểu dịch vụ cơ sở dữ liệu quan hệ Amazon RDS (trọng tâm là MySQL Engine):<br>  + Phân loại DB Instance Class, Storage Auto-scaling, DB Subnet Group và Parameter Group.<br>  + Cơ chế sẵn sàng cao (Multi-AZ Deployment), Read Replica, Automated Backups và Manual Snapshot. | 21/10/2026 | 21/10/2026 | [AWS Study Group - Cơ bản về Amazon RDS](https://cloudjourney.awsstudygroup.com/) |
+| 5 | - Nghiên cứu giải pháp quản lý thông tin nhạy cảm với AWS Secrets Manager (lưu trữ thông tin đăng nhập DB, cơ chế xoay vòng mật khẩu tự động) và AWS Systems Manager Parameter Store.<br>- Thiết kế bảo mật mạng cho tầng dữ liệu: cô lập RDS trong Private Subnet và cấu hình Security Group chaining (chỉ mở cổng `3306` cho Security Group của ứng dụng/EC2). | 22/10/2026 | 22/10/2026 | [Tài liệu Amazon RDS & Secrets Manager](https://docs.aws.amazon.com/rds/) |
+| 6 | - Thực hành triển khai tích hợp VPC, EC2, RDS và Secrets Manager:<br>  + Tạo DB Subnet Group trải trên 2 Private Subnet thuộc 2 Availability Zone.<br>  + Khởi tạo cơ sở dữ liệu Amazon RDS for MySQL trong Private Subnet.<br>  + Lưu thông tin kết nối MySQL vào AWS Secrets Manager và truy xuất kiểm tra qua AWS CLI (`aws secretsmanager get-secret-value`).<br>  + Kết nối từ EC2 Instance vào RDS MySQL Endpoint (`mysql -h <endpoint> -u admin -p`), tạo bảng mẫu và kiểm thử truy vấn.<br>- Dọn dẹp toàn bộ tài nguyên (xóa RDS không tạo Final Snapshot, xóa Secret, Terminate EC2, xóa NAT Gateway/VPC) để tránh phát sinh chi phí. | 23/10/2026 | 23/10/2026 | [AWS Study Group - Lab RDS & VPC](https://cloudjourney.awsstudygroup.com/) |
 
 ### Kết quả đạt được tuần 4:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* **Quản lý lưu trữ đối tượng với Amazon S3:** Nắm vững các lớp lưu trữ, tính năng Versioning, Lifecycle Rules và cấu hình phân quyền Bucket Policy an toàn; thành thạo việc đồng bộ tệp tin giữa máy cá nhân và S3 thông qua dòng lệnh `aws s3`.
+* **Hiểu rõ kiến trúc Amazon RDS:** Phân biệt được ưu điểm của dịch vụ cơ sở dữ liệu được quản lý (tự động sao lưu, vá lỗi, chuyển đổi dự phòng Multi-AZ) so với việc tự cài đặt MySQL thủ công trên EC2.
+* **Cô lập và bảo mật tầng cơ sở dữ liệu:** Biết cách thiết lập DB Subnet Group trong Private Subnet và cấu hình Security Group tham chiếu chéo để chặn hoàn toàn truy cập trực tiếp từ Internet vào cổng `3306` của MySQL.
+* **Áp dụng thực hành tốt về quản lý bí mật (Secrets Management):** Lưu trữ và truy xuất thông tin xác thực cơ sở dữ liệu qua AWS Secrets Manager, loại bỏ rủi ro lộ mật khẩu dạng văn bản thuần trong mã nguồn hoặc file cấu hình ứng dụng.
+* **Kiểm thử kết nối và quản trị chi phí:** Kết nối thành công từ máy chủ ứng dụng EC2 tới RDS MySQL trong mạng nội bộ và thực hiện dọn dẹp sạch tài nguyên sau bài lab, đảm bảo không phát sinh chi phí ngoài ý muốn.
