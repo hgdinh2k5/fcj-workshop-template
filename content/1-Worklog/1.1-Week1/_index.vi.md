@@ -15,10 +15,29 @@ pre : " <b> 1.1. </b> "
 ### Các công việc triển khai trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | :--- | :--- | :--- | :--- | :--- |
-| 5 | - Tham gia buổi Onboarding, làm quen với các thành viên và mentor trong nhóm FCAJ.<br>- Đọc, ghi chú nội quy đơn vị thực tập, lộ trình 3 tháng (01/10/2026 – 01/01/2027) và quy chuẩn viết Worklog/Workshop.<br>- Cài đặt Hugo Extended trên Windows, khởi tạo repository cá nhân từ `FCAJ-workshop-template` và chạy thử website tại local. | 01/10/2026 | 01/10/2026 | Tài liệu nội quy & Onboarding FCAJ |
-| 6 | - Tìm hiểu tổng quan về AWS và phân loại các nhóm dịch vụ nền tảng:<br>  + **Compute (Tính toán):** Amazon EC2, AWS Lambda, Amazon ECS<br>  + **Storage (Lưu trữ):** Amazon S3, Amazon EBS, Amazon EFS<br>  + **Networking (Mạng):** Amazon VPC, Subnet, Security Group, Route Table<br>  + **Database (Cơ sở dữ liệu):** Amazon RDS, Amazon DynamoDB<br>  + **Security & Identity (Bảo mật):** AWS IAM, MFA<br>- Đăng ký và xác minh tài khoản AWS Free Tier, kích hoạt MFA cho Root User và thiết lập cảnh báo chi phí qua AWS Budgets. | 02/10/2026 | 02/10/2026 | [AWS Study Group - Tổng quan dịch vụ AWS](https://cloudjourney.awsstudygroup.com/) |
-| 7 | - Làm quen giao diện AWS Management Console, cách tìm kiếm dịch vụ và lựa chọn Region phù hợp (`ap-southeast-1`, `ap-southeast-2`).<br>- Cài đặt AWS CLI v2 trên Windows và cấu hình thông tin xác thực (`aws configure`).<br>- Thực hành các câu lệnh AWS CLI cơ bản để kiểm tra tài khoản, danh sách Region và thông tin dịch vụ EC2. | 03/10/2026 | 03/10/2026 | [Tài liệu hướng dẫn AWS CLI](https://docs.aws.amazon.com/cli/) |
-| Chủ nhật | - Nghiên cứu kiến thức cơ bản về Amazon EC2 (Instance Types, AMI, Key Pair, Security Group, các loại ổ đĩa EBS), phương thức kết nối SSH và cơ chế cấp phát Elastic IP.<br>- Thực hành triển khai tổng hợp:<br>  + Khởi tạo EC2 Instance (`t2.micro` / `t3.micro`) kèm Key Pair và Security Group mở cổng SSH (22)<br>  + Kết nối SSH vào EC2 Instance từ Windows Terminal<br>  + Cấp phát và gắn địa chỉ Elastic IP cho EC2<br>  + Tạo mới, gắn (Attach), định dạng (`mkfs`) và mount ổ đĩa Amazon EBS vào hệ thống<br>- Dọn dẹp toàn bộ tài nguyên (Terminate EC2, xóa volume EBS, giải phóng Elastic IP) sau khi hoàn thành bài lab. | 04/10/2026 | 04/10/2026 | [AWS Study Group - Thực hành EC2 & EBS](https://cloudjourney.awsstudygroup.com/) |
+| 5 | 
+- Tham gia buổi Onboarding, làm quen với các thành viên và mentor trong nhóm FCAJ.<br>
+- Đọc, ghi chú nội quy đơn vị thực tập, lộ trình 3 tháng (01/10/2026 – 01/01/2027) và quy chuẩn viết Worklog/Workshop.<br>
+- Cài đặt Hugo Extended trên Windows, khởi tạo repository cá nhân từ `FCAJ-workshop-template` và chạy thử website tại local. 
+| 01/10/2026 | 01/10/2026 | Tài liệu nội quy & Onboarding FCAJ |
+| 6 | - Tìm hiểu tổng quan về AWS và phân loại các nhóm dịch vụ nền tảng:<br>  + **Compute (Tính toán):** Amazon EC2, AWS Lambda, Amazon ECS<br>  
++ **Storage (Lưu trữ):** Amazon S3, Amazon EBS, Amazon EFS<br>  + **Networking (Mạng):** Amazon VPC, Subnet, Security Group, Route Table<br>  
++ **Database (Cơ sở dữ liệu):** Amazon RDS, Amazon DynamoDB<br>  + **Security & Identity (Bảo mật):** AWS IAM, MFA<br>- Đăng ký và xác minh tài khoản AWS Free Tier, kích hoạt MFA cho Root User và thiết lập cảnh báo chi phí qua AWS Budgets. 
+| 02/10/2026 | 02/10/2026 | [AWS Study Group - Tổng quan dịch vụ AWS](https://cloudjourney.awsstudygroup.com/) |
+| 7 | 
+- Làm quen giao diện AWS Management Console, cách tìm kiếm dịch vụ và lựa chọn Region phù hợp (`ap-southeast-1`, `ap-southeast-2`).<br>
+- Cài đặt AWS CLI v2 trên Windows và cấu hình thông tin xác thực (`aws configure`).<br>
+- Thực hành các câu lệnh AWS CLI cơ bản để kiểm tra tài khoản, danh sách Region và thông tin dịch vụ EC2. 
+| 03/10/2026 | 03/10/2026 | [Tài liệu hướng dẫn AWS CLI](https://docs.aws.amazon.com/cli/) |
+| Chủ nhật | 
+- Nghiên cứu kiến thức cơ bản về Amazon EC2 (Instance Types, AMI, Key Pair, Security Group, các loại ổ đĩa EBS), phương thức kết nối SSH và cơ chế cấp phát Elastic IP.<br>
+- Thực hành triển khai tổng hợp:<br>  
++ Khởi tạo EC2 Instance (`t2.micro` / `t3.micro`) kèm Key Pair và Security Group mở cổng SSH (22)<br>  
++ Kết nối SSH vào EC2 Instance từ Windows Terminal<br>  
++ Cấp phát và gắn địa chỉ Elastic IP cho EC2<br>  
++ Tạo mới, gắn (Attach), định dạng (`mkfs`) và mount ổ đĩa Amazon EBS vào hệ thống<br>
+- Dọn dẹp toàn bộ tài nguyên (Terminate EC2, xóa volume EBS, giải phóng Elastic IP) sau khi hoàn thành bài lab. 
+| 04/10/2026 | 04/10/2026 | [AWS Study Group - Thực hành EC2 & EBS](https://cloudjourney.awsstudygroup.com/) |
 
 ### Kết quả đạt được tuần 1:
 * **Hòa nhập & Thiết lập môi trường làm việc:** Nắm rõ nội quy chương trình FCAJ, thống nhất quy trình làm việc nhóm và dựng thành công website báo cáo song ngữ (Việt – Anh) bằng Hugo trên Windows.

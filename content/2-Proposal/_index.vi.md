@@ -1,108 +1,139 @@
 ---
 title: "Bản đề xuất"
-date: 2024-01-01
+date: 2026-12-04
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+# PulseFit — Nền Tảng Quản Lý Phòng Gym Thông Minh Trên Đám Mây AWS
+## Giải pháp Container hóa AWS ECS Fargate kết hợp Web Admin, Flutter Mobile App và Trợ lý AI
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+### 1. Tóm tắt điều hành (Executive Summary)
+**PulseFit Gym Management System** là nền tảng quản lý vận hành phòng gym toàn diện được thiết kế theo kiến trúc **Modular Monolith** trên nền tảng **Spring Boot 3.5 (Java 21)** kết hợp ứng dụng di động đa nền tảng **Flutter** và giao diện quản trị web **Thymeleaf**. Hệ thống phục vụ 4 nhóm vai trò cốt lõi gồm **Quản trị viên (Admin)**, **Lễ tân (Receptionist)**, **Huấn luyện viên cá nhân (PT)** và **Hội viên (Member)**.
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+Toàn bộ phần Backend và Web Admin được đóng gói thành Docker Container và triển khai trên **Amazon ECS Fargate** (Region `ap-southeast-2` — Sydney), lưu trữ cơ sở dữ liệu trên **Aiven Cloud MySQL** với kết nối mã hóa SSL, bảo mật thông tin nhạy cảm bằng **AWS Secrets Manager**, giám sát tập trung qua **Amazon CloudWatch** và tích hợp **Google Gemini AI** cùng **Gmail SMTP** để tự động hóa tư vấn luyện tập và cấp phát tài khoản.
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+---
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+### 2. Tuyên bố vấn đề (Problem Statement)
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+#### Vấn đề hiện tại
+* **Quản lý thủ công rời rạc:** Nhiều phòng gym vừa và nhỏ vẫn sử dụng sổ sách, file Excel hoặc phần mềm cài đặt cục bộ tại quầy lễ tân, dẫn đến khó đồng bộ dữ liệu theo thời gian thực giữa lễ tân, huấn luyện viên và khách hàng.
+* **Gian lận thẻ tập & Check-in chậm:** Việc dùng thẻ cứng hoặc kiểm tra bằng tên thủ công dễ xảy ra tình trạng dùng chung thẻ, mất thẻ và gây ùn ứ tại quầy vào giờ cao điểm.
+* **Thiếu công cụ tương tác & tư vấn cá nhân hóa:** Hội viên không chủ động đặt lịch với PT, khó theo dõi tiến độ thể hình và không có công cụ hỗ trợ gợi ý giáo án, dinh dưỡng tức thì.
+* **Chi phí duy trì hạ tầng truyền thống cao:** Thuê máy chủ vật lý hoặc EC2 chạy cố định đòi hỏi cấu hình bảo trì hệ điều hành và tốn chi phí cố định ngay cả khi lưu lượng thấp.
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+#### Giải pháp
+PulseFit giải quyết toàn diện các bài toán trên thông qua kiến trúc đám mây hiện đại:
+* **Quản lý tập trung & Đa nền tảng:** Một hệ thống Backend duy nhất (`gym-api`) cung cấp cả **Web Admin** cho Admin/Lễ tân/PT và **RESTful API + WebSocket** cho ứng dụng **Flutter Mobile**.
+* **Check-in bảo mật bằng QR động (Dynamic QR 30s):** Hội viên mở mã QR trên ứng dụng di động (tự động hết hạn và làm mới sau mỗi 30 giây), lễ tân hoặc cổng kiểm soát quét mã để xác thực trạng thái gói tập theo thời gian thực.
+* **Tích hợp AI & Tự động hóa:** Tích hợp **Google Gemini AI** làm trợ lý tư vấn lịch tập/dinh dưỡng cho hội viên và **Gmail SMTP** để tự động gửi mật khẩu tạm thời bảo mật khi tạo tài khoản mới.
+* **Triển khai Serverless Container trên AWS:** Sử dụng **Amazon ECR** lưu trữ image, **Amazon ECS Fargate** tự động chạy container không cần quản lý máy chủ vật lý, kết hợp **GitHub Actions CI/CD** tự động build và deploy khi có thay đổi mã nguồn.
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+#### Lợi ích và hoàn vốn đầu tư (ROI)
+* **Tối ưu chi phí hạ tầng:** Kết hợp mô hình AWS ECS Fargate trả tiền theo thời gian chạy thực tế (tự động đưa `Desired tasks = 0` khi không sử dụng) và **Aiven Cloud MySQL (Free Tier)** giúp tiết kiệm tối đa ngân sách thử nghiệm mà vẫn đảm bảo hiệu năng đám mây thực tế.
+* **Giảm tải vận hành 60–70%:** Tự động hóa quy trình check-in, gia hạn/bảo lưu gói tập, đặt lịch PT và cấp phát tài khoản qua email.
+* **Sẵn sàng mở rộng:** Cấu trúc Modular Monolith phân tách rõ các module nghiệp vụ (`auth`, `member`, `membership`, `trainer`, `booking`, `attendance`, `chatbot`), dễ dàng nâng cấp lên mô hình đa vùng (Multi-AZ) hoặc tách thành Microservices trong tương lai.
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+---
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+### 3. Kiến trúc giải pháp (Solution Architecture)
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+![Kiến trúc hệ thống PulseFit trên AWS](content\2-Proposal\ARCHITECTURE.png)
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2–3).  
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1–3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+#### Các dịch vụ AWS & Cloud sử dụng
+* **Amazon ECS (Fargate):** Chạy container Backend (`pulsefit-backend-task`) theo kiến trúc Serverless Container với cấu hình `512 CPU` (0.5 vCPU) và `1024 MB` RAM.
+* **Amazon ECR:** Kho lưu trữ Docker Image riêng tư (`pulsefit-backend-repo`) tích hợp trực tiếp với pipeline GitHub Actions.
+* **Amazon VPC & Internet Gateway:** Hạ tầng mạng ảo quản lý Subnet, Route Table, Security Group mở cổng `8081` cho API và Web Admin.
+* **AWS Secrets Manager:** Lưu trữ mã hóa các thông tin nhạy cảm (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `AUTH_JWT_SECRET`, `GEMINI_API_KEY`).
+* **Amazon CloudWatch Logs:** Thu thập nhật ký ứng dụng tại Log Group `/ecs/pulsefit-backend` phục vụ kiểm tra lỗi và theo dõi hiệu năng.
+* **AWS IAM:** Quản lý phân quyền `ecsTaskExecutionRole` và `ecsTaskRole` theo nguyên tắc đặc quyền tối thiểu.
+* **Dịch vụ ngoại vi tích hợp:** **Aiven Cloud MySQL** (CSDL đám mây có SSL), **Google Gemini API** (Chatbot AI), và **Gmail SMTP** (Gửi email tự động).
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+#### Thiết kế thành phần (Component Design)
+* **Frontend Web Admin:** Spring MVC + Thymeleaf phục vụ quản trị viên và lễ tân (Dashboard, quản lý gói tập, hội viên, lễ tân, quét mã Check-in, duyệt bảo lưu).
+* **Mobile Client:** Ứng dụng Flutter (Riverpod state management) dành cho Hội viên & PT (Thẻ QR động, đặt lịch tập PT, theo dõi chỉ số InBody, Chat AI).
+* **Backend API Core:** Spring Boot `3.5.15` bảo mật bằng Spring Security + JWT (`jjwt 0.12.6`) và mã hóa mật khẩu `BCrypt`.
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+---
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+### 4. Triển khai kỹ thuật (Technical Implementation)
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+#### Các giai đoạn triển khai
+1. **Phân tích & Thiết kế kiến trúc:** Đặc tả Use Case (Admin, Lễ tân, PT, Hội viên), thiết kế ERD cho MySQL và quy hoạch kiến trúc Modular Monolith + hạ tầng AWS.
+2. **Phát triển ứng dụng (Backend & Mobile):** Xây dựng các module Spring Boot API, giao diện Web Admin và ứng dụng Flutter Mobile; tích hợp Google Gemini AI, QR động 30s và Gmail SMTP.
+3. **Container hóa & Tự động hóa CI/CD:** Viết multi-stage `Dockerfile` tối ưu dung lượng image Java 21, cấu hình `.github/workflows/aws-ecs-deploy.yml` tự động chạy Unit Test và đẩy image lên ECR.
+4. **Triển khai AWS & Tối ưu chi phí:** Thiết lập Secrets Manager, VPC, ECS Cluster/Service, CloudWatch Logs và thực hiện kiểm thử tải, tối ưu N+1 Query.
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+#### Code Snippet & File đính kèm triển khai
+* **Multi-stage Dockerfile (`backend/gym-api/Dockerfile`):**
+```dockerfile
+FROM eclipse-temurin:21-jdk-jammy AS builder
+WORKDIR /app
+COPY .mvn/ .mvn
+COPY mvnw pom.xml ./
+COPY backend/gym-api/pom.xml ./backend/gym-api/
+RUN sed -i 's/\r$//' ./mvnw && chmod +x ./mvnw && ./mvnw -B -pl backend/gym-api dependency:go-offline
+COPY backend/gym-api/src ./backend/gym-api/src
+RUN ./mvnw -B -pl backend/gym-api clean package -DskipTests
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
+FROM eclipse-temurin:21-jre-jammy
+WORKDIR /app
+RUN addgroup --system spring && adduser --system --ingroup spring spring
+USER spring:spring
+COPY --from=builder /app/backend/gym-api/target/*.jar app.jar
+EXPOSE 8081
+ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.jar"]
+```
 
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+* **Tài liệu đính kèm:**
+  * [ECS Task Definition Template](/attachments/ecs-task-definition-template.json)
+  * [GitHub Actions CI/CD Workflow](/attachments/aws-ecs-deploy.yml)
+  * [Dockerfile Backend](/attachments/Dockerfile)
+
+---
+
+### 5. Lịch trình & Các cột mốc (Timeline & Milestones)
+
+* **Tháng 1 (Khởi tạo & Thiết kế):** Nghiên cứu dịch vụ AWS (VPC, ECR, ECS Fargate, Secrets Manager, CloudWatch), hoàn thiện đặc tả Use Case và thiết kế cơ sở dữ liệu MySQL.
+* **Tháng 2 (Phát triển cốt lõi):** Xây dựng Backend Spring Boot, Web Admin (Thymeleaf), Mobile App (Flutter) và tích hợp các tính năng nâng cao (QR Check-in, Đặt lịch PT, Gemini Chatbot).
+* **Tháng 3 (Cloud Deployment & Kiểm thử):** Đóng gói Docker, thiết lập AWS ECS Fargate + Aiven Cloud MySQL, cấu hình GitHub Actions CI/CD, tối ưu hiệu năng (N+1 Query), kiểm thử bảo mật và hoàn thiện báo cáo Workshop.
+
+---
+
+### 6. Ước tính ngân sách (Budget Estimation)
+
+Dựa trên cấu hình thực tế tại Region `ap-southeast-2` (Sydney) và dữ liệu đo lường từ **AWS Cost and Usage**:
+
+| Dịch vụ / Tài nguyên | Thông số sử dụng | Chi phí chạy 24/7 | Chi phí tối ưu (Chế độ Demo) |
+| :--- | :--- | :---: | :---: |
+| **Amazon ECS Fargate** | 1 Task (0.5 vCPU, 1 GB RAM) | ~$20.50 / tháng | **$0.50 – $2.00 / tháng** *(Đưa Desired=0 khi không demo)* |
+| **Amazon VPC (Public IPv4)** | 1 Public IPv4 gắn vào Task | ~$3.65 / tháng | **$0.10 – $0.30 / tháng** |
+| **AWS Secrets Manager** | 1 Secret (`pulsefit/production/backend`) | $0.40 / tháng | $0.40 / tháng |
+| **Amazon ECR** | Lưu trữ image (~300–500 MB) | $0.05 / tháng | $0.05 / tháng |
+| **Amazon CloudWatch** | Log Group (`/ecs/pulsefit-backend` < 5 GB) | $0.00 (Free Tier) | $0.00 (Free Tier) |
+| **Aiven Cloud MySQL** | Gói miễn phí lưu trữ đám mây (SSL) | $0.00 / tháng | $0.00 / tháng |
+| **Tổng cộng ước tính** | | **~$24.60 – $25.54 / tháng** | **~$1.05 – $2.75 / tháng** |
+
+*(Ghi chú: Hệ thống sử dụng nguồn AWS Credits học tập và tắt Task về 0 ngoài giờ thuyết trình để tiết kiệm tối đa ngân sách).*
+
+---
+
+### 7. Đánh giá rủi ro (Risk Assessment)
+
+| Rủi ro | Mức độ ảnh hưởng | Xác suất | Chiến lược giảm thiểu (Mitigation) | Kế hoạch dự phòng (Contingency) |
+| :--- | :---: | :---: | :--- | :--- |
+| **Vượt ngân sách / Hao hụt Credit AWS** | Trung bình | Trung bình | Cài đặt AWS Budgets cảnh báo chi phí; không tạo NAT Gateway hay RDS Multi-AZ khi chỉ demo; đặt ECS `Desired tasks = 0` sau khi kiểm thử. | Dùng CloudShell/Console thu hồi tài nguyên dư thừa ngay lập tức; chạy dự phòng tại Local Docker. |
+| **Thay đổi Public IP khi Restart Task** | Trung bình | Cao | Theo dõi IP mới qua ECS Task Details hoặc dùng đường dẫn biến môi trường `--dart-define=API_BASE_URL=...` trên Flutter. | Tích hợp Application Load Balancer (ALB) + Route 53 khi đưa lên môi trường Production thương mại. |
+| **Lệch thời gian khiến mã QR báo hết hạn** | Thấp | Trung bình | Đồng bộ giờ hệ thống (NTP) trên thiết bị và dùng chuẩn timestamp UTC (`Instant.now()`) từ Backend. | Cho phép người dùng bấm nút **Làm mới (Refresh)** hoặc lễ tân hỗ trợ check-in bằng SĐT. |
+| **Gián đoạn kết nối API Gemini / SMTP** | Thấp | Thấp | Tách biệt cơ chế gửi mail (`console` fallback khi thiếu SMTP) và xử lý exception mượt mà trên App. | Xem mật khẩu tạm trực tiếp trên CloudWatch Logs (`/ecs/pulsefit-backend`). |
+
+---
+
+### 8. Kết quả kỳ vọng (Expected Outcomes)
+
+* **Cải tiến kỹ thuật:** Số hóa hoàn toàn quy trình vận hành phòng gym từ khâu quản trị đến trải nghiệm hội viên trên di động; hệ thống chạy ổn định trên hạ tầng AWS Container Serverless, có khả năng tự động triển khai qua GitHub Actions và hỗ trợ mở rộng lên Multi-AZ + ALB khi cần chịu tải lớn.
+* **Giá trị lâu dài:** Tài liệu hóa trọn vẹn quy trình kiến trúc, triển khai CI/CD và tích hợp AI thực tiễn trên AWS, làm nền tảng tham khảo chuẩn mực cho các dự án phát triển phần mềm kết hợp Cloud Computing sau này.
