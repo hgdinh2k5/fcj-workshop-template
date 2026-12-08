@@ -6,12 +6,12 @@
   ],
   "cpu": "512",
   "memory": "1024",
-  "executionRoleArn": "arn:aws:iam::990016797129:role/ecsTaskExecutionRole",
-  "taskRoleArn": "arn:aws:iam::990016797129:role/ecsTaskRole",
+  "executionRoleArn": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/ecsTaskRole",
   "containerDefinitions": [
     {
       "name": "gym-api-container",
-      "image": "990016797129.dkr.ecr.ap-southeast-2.amazonaws.com/pulsefit-backend-repo:latest",
+      "image": "<AWS_ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/pulsefit-backend-repo:latest",
       "essential": true,
       "portMappings": [
         {
@@ -33,23 +33,23 @@
       "secrets": [
         {
           "name": "SPRING_DATASOURCE_URL",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:SPRING_DATASOURCE_URL::"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:<AWS_ACCOUNT_ID>:secret:pulsefit/production/backend-R7moO9:SPRING_DATASOURCE_URL::"
         },
         {
           "name": "SPRING_DATASOURCE_USERNAME",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:SPRING_DATASOURCE_USERNAME::"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:<AWS_ACCOUNT_ID>:secret:pulsefit/production/backend-R7moO9:SPRING_DATASOURCE_USERNAME::"
         },
         {
           "name": "SPRING_DATASOURCE_PASSWORD",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:SPRING_DATASOURCE_PASSWORD::"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:<AWS_ACCOUNT_ID>:secret:pulsefit/production/backend-R7moO9:SPRING_DATASOURCE_PASSWORD::"
         },
         {
           "name": "AUTH_JWT_SECRET",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:AUTH_JWT_SECRET::"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:<AWS_ACCOUNT_ID>:secret:pulsefit/production/backend-R7moO9:AUTH_JWT_SECRET::"
         },
         {
           "name": "GEMINI_API_KEY",
-          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:GEMINI_API_KEY::"
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:<AWS_ACCOUNT_ID>:secret:pulsefit/production/backend-R7moO9:GEMINI_API_KEY::"
         }
       ],
       "logConfiguration": {
