@@ -1,0 +1,7 @@
+{
+  "name": "fcj-workshop-template",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./public"
+  }
+}
