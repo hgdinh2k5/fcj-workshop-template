@@ -92,8 +92,8 @@ Expected response:
 
 ##### 5.2. Web Admin (Thymeleaf) & Swagger UI
 Open in your browser:
-* **Web Admin Portal**: `http://<ENDPOINT>/login` *(test admin/receptionist login, member management, and dynamic QR check-in)*.
-* **Swagger UI**: `http://<ENDPOINT>/swagger-ui.html` *(verify REST API v1 documentation)*.
+* **Web Admin Portal**: [http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login) *(test admin/receptionist login, member management, and dynamic QR check-in)*.
+* **Swagger UI**: [http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/swagger-ui.html](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/swagger-ui.html) *(verify REST API v1 documentation)*.
 
 ##### 5.3. Connect the Flutter Mobile App (`mobile-app`) to AWS
 From `mobile-app/` on your workstation, pass the AWS endpoint via `--dart-define`:

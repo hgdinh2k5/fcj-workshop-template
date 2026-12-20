@@ -1,31 +1,53 @@
 ---
-title: "Blog 1"
-date: 2024-01-01
+title: "Blog 1 – Machine Learning on AWS in Three Layers"
+date: 2026-12-20
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# Machine Learning on AWS in Three Layers
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of leastggg privilege more effectively in large-scale Kubernetes environments.
+AI is an important topic for many businesses. Alongside using existing tools, building and deploying an AI project helps learners understand how models become part of real applications.
 
-Key points to know:
+AWS offers a range of AI and machine learning (ML) services. The ecosystem can be viewed in three layers, from ready-to-use services to infrastructure that allows deeper customization.
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+## 1. AI Services
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+This layer suits developers who want to add AI features to applications through APIs.
 
-...Image...
+- **Amazon Rekognition** supports image and video analysis, including object detection and content moderation.
+- **Amazon Comprehend** supports sentiment analysis and extraction of entities and key phrases from text.
+- **Amazon Translate** provides machine translation between languages.
+- **Amazon Polly** converts text to speech.
+- **Amazon Transcribe** converts speech to text.
+- **Amazon Bedrock** provides API access to foundation models and tools for building generative AI applications, including chatbots and RAG applications.
 
-...Link...
+## 2. ML Services – Build, train and deploy
 
-...Guide...
+When a problem calls for a custom model, **Amazon SageMaker AI** supports several stages of the ML lifecycle.
+
+- **Data preparation** — SageMaker Data Wrangler helps explore and transform data. Ground Truth supports data labeling.
+- **Build and train** — Managed notebooks and training jobs help teams experiment with models using suitable compute resources.
+- **Deploy and monitor** — SageMaker AI supports model deployment for inference. Monitoring data and model quality helps detect changes in operation. AWS notes that Model Monitor is no longer open to new customers.
+
+## 3. ML Frameworks & Infrastructure
+
+This layer suits teams that need more control over training or inference environments.
+
+- **Frameworks** — PyTorch, TensorFlow and JAX are common options. AWS provides resources such as Deep Learning AMIs and Deep Learning Containers to help set up environments.
+- **GPUs** — Amazon EC2 instances with NVIDIA GPUs support a range of training and inference workloads.
+- **AWS Trainium** — AWS-designed chips for training and serving models.
+- **AWS Inferentia** — AWS-designed chips focused on inference.
+
+Performance and cost depend on the model, workload and configuration.
+
+## Conclusion
+
+Ready-to-use services are a starting point for quickly integrating AI features. SageMaker AI is an option for managing the development of custom models. Teams needing deeper infrastructure control can consider suitable frameworks and compute resources.
+
+## References
+
+- [AWS – Choosing an AWS machine learning service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/ml-guide.html)
+- [AWS – Choosing a generative AI service](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html)
+- [Amazon SageMaker Model Monitor – Data quality](https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html)

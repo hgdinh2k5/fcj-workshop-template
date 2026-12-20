@@ -92,8 +92,8 @@ Kết quả hợp lệ trả về:
 
 ##### 5.2. Kiểm tra Web Admin (Thymeleaf) & Swagger UI
 Mở trình duyệt truy cập:
-* **Web Admin Portal**: `http://<ENDPOINT>/login` *(đăng nhập quản trị viên, kiểm tra quản lý hội viên, lễ tân, quét QR check-in)*.
-* **Swagger UI**: `http://<ENDPOINT>/swagger-ui.html` *(kiểm tra danh sách tài liệu API v1)*.
+* **Web Admin Portal**: [http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login) *(đăng nhập quản trị viên, kiểm tra quản lý hội viên, lễ tân, quét QR check-in)*.
+* **Swagger UI**: [http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/swagger-ui.html](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/swagger-ui.html) *(kiểm tra danh sách tài liệu API v1)*.
 
 ##### 5.3. Kết nối ứng dụng Flutter Mobile (`mobile-app`) lên AWS
 Từ thư mục `mobile-app` trên máy cá nhân, truyền endpoint AWS qua `--dart-define`:
