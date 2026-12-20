@@ -40,7 +40,7 @@ PulseFit giải quyết toàn diện các bài toán trên thông qua kiến tr�
 
 ### 3. Kiến trúc giải pháp (Solution Architecture)
 
-![Kiến trúc hệ thống PulseFit trên AWS](content\2-Proposal\ARCHITECTURE.png)
+![Kiến trúc hệ thống PulseFit trên AWS](/images/2-Proposal/ARCHITECTURE.png)
 
 
 

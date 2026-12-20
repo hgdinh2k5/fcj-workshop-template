@@ -1,242 +1,187 @@
 ---
-title : "Các bước chuẩn bị"
-date : 2024-01-01 
-weight : 2
-chapter : false
-pre : " <b> 5.2. </b> "
+title: "Các bước chuẩn bị"
+date: 2026-12-04
+weight: 2
+chapter: false
+pre: " <b> 5.2. </b> "
 ---
 
-#### IAM permissions
-Gắn IAM permission policy sau vào tài khoản aws user của bạn để triển khai và dọn dẹp tài nguyên trong workshop này.
+#### 1. Công cụ & Môi trường cần thiết
+
+Trước khi bắt đầu triển khai hạ tầng AWS cho **PulseFit**, bạn cần chuẩn bị:
+* **Tài khoản AWS:** Có quyền thao tác trên các dịch vụ `VPC`, `EC2` (Security Group/ALB/NAT), `RDS`, `S3`, `ECR`, `ECS`, `IAM`, `Secrets Manager`, `Route 53`, `WAF`, `CloudWatch`, `CloudTrail` và `Budgets`.
+* **Region thực hành:** Chọn **`ap-southeast-2` (Asia Pacific - Sydney)** ở góc trên bên phải AWS Management Console.
+* **Công cụ cài trên máy cá nhân:**
+  * [Git](https://git-scm.com/)
+  * [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) (đã cấu hình `aws configure` với tài khoản của bạn)
+  * [Docker Desktop](https://www.docker.com/products/docker-desktop/) (đang chạy để build Docker image)
+  * **JDK 21** và **Flutter SDK** *(chỉ cần thiết nếu bạn muốn biên dịch và chạy kiểm thử ứng dụng Flutter ở bước cuối)*
+
+Kiểm tra nhanh phiên bản công cụ trên PowerShell / Terminal:
+
+```powershell
+aws --version
+docker --version
+git --version
 ```
+
+---
+
+#### 2. Clone mã nguồn dự án PulseFit
+
+Tải mã nguồn dự án từ nhánh `develop` về máy cá nhân:
+
+```powershell
+git clone --branch develop https://github.com/NgQuVi/gym-management-system.git
+cd gym-management-system
+```
+
+Cấu trúc mã nguồn chính liên quan đến quá trình triển khai:
+* `backend/gym-api/Dockerfile`: File đóng gói ứng dụng Spring Boot theo mô hình Multi-stage build (Java 21, mở cổng `8081`).
+* `backend/gym-api/src/main/resources/application.yml`: File cấu hình đọc các biến môi trường từ AWS Secrets Manager.
+* `docs/architecture/ecs-task-definition-template.json`: Mẫu cấu hình Task Definition cho ECS Fargate.
+* `.github/workflows/aws-ecs-deploy.yml`: Workflow CI/CD tự động kiểm thử, build Docker image và deploy lên ECS.
+
+---
+
+#### 3. Khởi tạo AWS IAM Roles & Quyền CI/CD
+
+Theo nguyên tắc đặc quyền tối thiểu (*Least Privilege*), bạn cần tạo 2 IAM Role cho ECS và 1 bộ quyền cho GitHub Actions.
+
+##### Bước 3.1: Tạo `ecsTaskExecutionRole` (Dành cho ECS Agent)
+Role này cho phép ECS Fargate kéo Docker image từ ECR, đẩy log lên CloudWatch và đọc biến bí mật từ AWS Secrets Manager lúc khởi chạy container.
+
+1. Truy cập **IAM Console → Roles → Create role**.
+2. Chọn **Trusted entity type**: `AWS service`, **Use case**: `Elastic Container Service` → **`Elastic Container Service Task`**.
+3. Gắn Managed Policy: **`AmazonECSTaskExecutionRolePolicy`**.
+4. Đặt tên Role là **`ecsTaskExecutionRole`** và bấm **Create role**.
+5. Mở lại Role **`ecsTaskExecutionRole`**, chọn **Add permissions → Create inline policy** (tab JSON) để bổ sung quyền đọc Secrets Manager:
+
+```json
 {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "VisualEditor0",
-            "Effect": "Allow",
-            "Action": [
-                "cloudformation:*",
-                "cloudwatch:*",
-                "ec2:AcceptTransitGatewayPeeringAttachment",
-                "ec2:AcceptTransitGatewayVpcAttachment",
-                "ec2:AllocateAddress",
-                "ec2:AssociateAddress",
-                "ec2:AssociateIamInstanceProfile",
-                "ec2:AssociateRouteTable",
-                "ec2:AssociateSubnetCidrBlock",
-                "ec2:AssociateTransitGatewayRouteTable",
-                "ec2:AssociateVpcCidrBlock",
-                "ec2:AttachInternetGateway",
-                "ec2:AttachNetworkInterface",
-                "ec2:AttachVolume",
-                "ec2:AttachVpnGateway",
-                "ec2:AuthorizeSecurityGroupEgress",
-                "ec2:AuthorizeSecurityGroupIngress",
-                "ec2:CreateClientVpnEndpoint",
-                "ec2:CreateClientVpnRoute",
-                "ec2:CreateCustomerGateway",
-                "ec2:CreateDhcpOptions",
-                "ec2:CreateFlowLogs",
-                "ec2:CreateInternetGateway",
-                "ec2:CreateLaunchTemplate",
-                "ec2:CreateNetworkAcl",
-                "ec2:CreateNetworkInterface",
-                "ec2:CreateNetworkInterfacePermission",
-                "ec2:CreateRoute",
-                "ec2:CreateRouteTable",
-                "ec2:CreateSecurityGroup",
-                "ec2:CreateSubnet",
-                "ec2:CreateSubnetCidrReservation",
-                "ec2:CreateTags",
-                "ec2:CreateTransitGateway",
-                "ec2:CreateTransitGatewayPeeringAttachment",
-                "ec2:CreateTransitGatewayPrefixListReference",
-                "ec2:CreateTransitGatewayRoute",
-                "ec2:CreateTransitGatewayRouteTable",
-                "ec2:CreateTransitGatewayVpcAttachment",
-                "ec2:CreateVpc",
-                "ec2:CreateVpcEndpoint",
-                "ec2:CreateVpcEndpointConnectionNotification",
-                "ec2:CreateVpcEndpointServiceConfiguration",
-                "ec2:CreateVpnConnection",
-                "ec2:CreateVpnConnectionRoute",
-                "ec2:CreateVpnGateway",
-                "ec2:DeleteCustomerGateway",
-                "ec2:DeleteFlowLogs",
-                "ec2:DeleteInternetGateway",
-                "ec2:DeleteNetworkInterface",
-                "ec2:DeleteNetworkInterfacePermission",
-                "ec2:DeleteRoute",
-                "ec2:DeleteRouteTable",
-                "ec2:DeleteSecurityGroup",
-                "ec2:DeleteSubnet",
-                "ec2:DeleteSubnetCidrReservation",
-                "ec2:DeleteTags",
-                "ec2:DeleteTransitGateway",
-                "ec2:DeleteTransitGatewayPeeringAttachment",
-                "ec2:DeleteTransitGatewayPrefixListReference",
-                "ec2:DeleteTransitGatewayRoute",
-                "ec2:DeleteTransitGatewayRouteTable",
-                "ec2:DeleteTransitGatewayVpcAttachment",
-                "ec2:DeleteVpc",
-                "ec2:DeleteVpcEndpoints",
-                "ec2:DeleteVpcEndpointServiceConfigurations",
-                "ec2:DeleteVpnConnection",
-                "ec2:DeleteVpnConnectionRoute",
-                "ec2:Describe*",
-                "ec2:DetachInternetGateway",
-                "ec2:DisassociateAddress",
-                "ec2:DisassociateRouteTable",
-                "ec2:GetLaunchTemplateData",
-                "ec2:GetTransitGatewayAttachmentPropagations",
-                "ec2:ModifyInstanceAttribute",
-                "ec2:ModifySecurityGroupRules",
-                "ec2:ModifyTransitGatewayVpcAttachment",
-                "ec2:ModifyVpcAttribute",
-                "ec2:ModifyVpcEndpoint",
-                "ec2:ReleaseAddress",
-                "ec2:ReplaceRoute",
-                "ec2:RevokeSecurityGroupEgress",
-                "ec2:RevokeSecurityGroupIngress",
-                "ec2:RunInstances",
-                "ec2:StartInstances",
-                "ec2:StopInstances",
-                "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
-                "ec2:UpdateSecurityGroupRuleDescriptionsIngress",
-                "iam:AddRoleToInstanceProfile",
-                "iam:AttachRolePolicy",
-                "iam:CreateInstanceProfile",
-                "iam:CreatePolicy",
-                "iam:CreateRole",
-                "iam:DeleteInstanceProfile",
-                "iam:DeletePolicy",
-                "iam:DeleteRole",
-                "iam:DeleteRolePolicy",
-                "iam:DetachRolePolicy",
-                "iam:GetInstanceProfile",
-                "iam:GetPolicy",
-                "iam:GetRole",
-                "iam:GetRolePolicy",
-                "iam:ListPolicyVersions",
-                "iam:ListRoles",
-                "iam:PassRole",
-                "iam:PutRolePolicy",
-                "iam:RemoveRoleFromInstanceProfile",
-                "lambda:CreateFunction",
-                "lambda:DeleteFunction",
-                "lambda:DeleteLayerVersion",
-                "lambda:GetFunction",
-                "lambda:GetLayerVersion",
-                "lambda:InvokeFunction",
-                "lambda:PublishLayerVersion",
-                "logs:CreateLogGroup",
-                "logs:DeleteLogGroup",
-                "logs:DescribeLogGroups",
-                "logs:PutRetentionPolicy",
-                "route53:ChangeTagsForResource",
-                "route53:CreateHealthCheck",
-                "route53:CreateHostedZone",
-                "route53:CreateTrafficPolicy",
-                "route53:DeleteHostedZone",
-                "route53:DisassociateVPCFromHostedZone",
-                "route53:GetHostedZone",
-                "route53:ListHostedZones",
-                "route53domains:ListDomains",
-                "route53domains:ListOperations",
-                "route53domains:ListTagsForDomain",
-                "route53resolver:AssociateResolverEndpointIpAddress",
-                "route53resolver:AssociateResolverRule",
-                "route53resolver:CreateResolverEndpoint",
-                "route53resolver:CreateResolverRule",
-                "route53resolver:DeleteResolverEndpoint",
-                "route53resolver:DeleteResolverRule",
-                "route53resolver:DisassociateResolverEndpointIpAddress",
-                "route53resolver:DisassociateResolverRule",
-                "route53resolver:GetResolverEndpoint",
-                "route53resolver:GetResolverRule",
-                "route53resolver:ListResolverEndpointIpAddresses",
-                "route53resolver:ListResolverEndpoints",
-                "route53resolver:ListResolverRuleAssociations",
-                "route53resolver:ListResolverRules",
-                "route53resolver:ListTagsForResource",
-                "route53resolver:UpdateResolverEndpoint",
-                "route53resolver:UpdateResolverRule",
-                "s3:AbortMultipartUpload",
-                "s3:CreateBucket",
-                "s3:DeleteBucket",
-                "s3:DeleteObject",
-                "s3:GetAccountPublicAccessBlock",
-                "s3:GetBucketAcl",
-                "s3:GetBucketOwnershipControls",
-                "s3:GetBucketPolicy",
-                "s3:GetBucketPolicyStatus",
-                "s3:GetBucketPublicAccessBlock",
-                "s3:GetObject",
-                "s3:GetObjectVersion",
-                "s3:GetBucketVersioning",
-                "s3:ListAccessPoints",
-                "s3:ListAccessPointsForObjectLambda",
-                "s3:ListAllMyBuckets",
-                "s3:ListBucket",
-                "s3:ListBucketMultipartUploads",
-                "s3:ListBucketVersions",
-                "s3:ListJobs",
-                "s3:ListMultipartUploadParts",
-                "s3:ListMultiRegionAccessPoints",
-                "s3:ListStorageLensConfigurations",
-                "s3:PutAccountPublicAccessBlock",
-                "s3:PutBucketAcl",
-                "s3:PutBucketPolicy",
-                "s3:PutBucketPublicAccessBlock",
-                "s3:PutObject",
-                "secretsmanager:CreateSecret",
-                "secretsmanager:DeleteSecret",
-                "secretsmanager:DescribeSecret",
-                "secretsmanager:GetSecretValue",
-                "secretsmanager:ListSecrets",
-                "secretsmanager:ListSecretVersionIds",
-                "secretsmanager:PutResourcePolicy",
-                "secretsmanager:TagResource",
-                "secretsmanager:UpdateSecret",
-                "sns:ListTopics",
-                "ssm:DescribeInstanceProperties",
-                "ssm:DescribeSessions",
-                "ssm:GetConnectionStatus",
-                "ssm:GetParameters",
-                "ssm:ListAssociations",
-                "ssm:ResumeSession",
-                "ssm:StartSession",
-                "ssm:TerminateSession"
-            ],
-            "Resource": "*"
-        }
-    ]
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadPulseFitSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:GetSecretValue",
+        "kms:Decrypt"
+      ],
+      "Resource": "arn:aws:secretsmanager:ap-southeast-2:<AWS_ACCOUNT_ID>:secret:pulsefit/production/backend-*"
+    }
+  ]
 }
-
 ```
 
-#### Khởi tạo tài nguyên bằng CloudFormation
+6. Đặt tên policy là `PulseFitSecretsReadPolicy` và lưu lại.
 
-Trong lab này, chúng ta sẽ dùng N.Virginia region (us-east-1).
+*(Thay `<AWS_ACCOUNT_ID>` bằng ID tài khoản AWS 12 chữ số của bạn).*
 
-Để chuẩn bị cho môi trường làm workshop, chúng ta deploy CloudFormation template sau (click link): [PrivateLinkWorkshop ](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/quickcreate?templateURL=https://s3.us-east-1.amazonaws.com/reinvent-endpoints-builders-session/Nested.yaml&stackName=PLCloudSetup). Để nguyên các lựa chọn mặc định.
+##### Bước 3.2: Tạo `ecsTaskRole` (Dành cho ứng dụng Spring Boot)
+Role này cấp quyền cho chính code Java bên trong container tương tác với Amazon S3.
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack1.png)
+1. Tạo một IAM Role mới với Trusted entity **`Elastic Container Service Task`**.
+2. Đặt tên Role là **`ecsTaskRole`** (chưa cần gắn policy ngay nếu chưa tạo bucket, sẽ gắn inline policy S3 sau khi tạo S3 Bucket ở Phần 5.4, hoặc gắn quyền giới hạn theo tên bucket dự kiến `pulsefit-assets-*`):
 
-+ Lựa chọn 2 mục acknowledgement 
-+ Chọn Create stack
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PulseFitS3ObjectAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::pulsefit-assets-<YOUR_SUFFIX>",
+        "arn:aws:s3:::pulsefit-assets-<YOUR_SUFFIX>/*"
+      ]
+    }
+  ]
+}
+```
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack2.png)
+![Cấu hình IAM Roles cho ECS](/images/5-Workshop/5.2-Prerequisite/iam-roles.png)
 
-Quá trình triển khai CloudFormation cần khoảng 15 phút để hoàn thành.
+##### Bước 3.3: Tạo quyền triển khai cho GitHub Actions CI/CD
+Để workflow `.github/workflows/aws-ecs-deploy.yml` đẩy được image lên ECR và cập nhật ECS Service:
 
-![complete](/images/5-Workshop/5.2-Prerequisite/complete.png)
+1. Vào **IAM → Users → Create user** đặt tên `pulsefit-github-cicd` (hoặc cấu hình **GitHub OIDC Identity Provider** nếu dùng xác thực không cần Access Key tĩnh).
+2. Gắn inline policy sau cho User/Role CI/CD:
 
-+ 2 VPCs đã được tạo
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ECRAccess",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:GetAuthorizationToken",
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:BatchGetImage",
+        "ecr:InitiateLayerUpload",
+        "ecr:UploadLayerPart",
+        "ecr:CompleteLayerUpload",
+        "ecr:PutImage"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ECSDeployAccess",
+      "Effect": "Allow",
+      "Action": [
+        "ecs:DescribeTaskDefinition",
+        "ecs:RegisterTaskDefinition",
+        "ecs:DescribeServices",
+        "ecs:UpdateService"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "PassECSRoles",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": [
+        "arn:aws:iam::<AWS_ACCOUNT_ID>:role/ecsTaskExecutionRole",
+        "arn:aws:iam::<AWS_ACCOUNT_ID>:role/ecsTaskRole"
+      ]
+    }
+  ]
+}
+```
 
-![vpcs](/images/5-Workshop/5.2-Prerequisite/vpcs.png)
+3. Nếu dùng IAM User, vào tab **Security credentials → Create access key** (chọn *Third-party service*) và lưu lại `AWS_ACCESS_KEY_ID` và `AWS_SECRET_ACCESS_KEY` để khai báo vào GitHub Secrets ở Phần 5.5.
 
-+ 3 EC2s đã được tạo
+---
 
-![EC2](/images/5-Workshop/5.2-Prerequisite/ec2.png)
+#### 4. Lưu trữ biến cấu hình nhạy cảm trên AWS Secrets Manager
+
+Thay vì ghi cứng mật khẩu cơ sở dữ liệu hay khóa JWT trong file `application.yml` hoặc Docker image, toàn bộ thông tin nhạy cảm sẽ được lưu tại **AWS Secrets Manager**.
+
+1. Truy cập **AWS Secrets Manager Console** (Region `ap-southeast-2`) → bấm **Store a new secret**.
+2. Chọn **Secret type**: **`Other type of secret`**.
+3. Tại mục **Key/value pairs**, thêm các cặp biến môi trường khớp với `application.yml` và Task Definition:
+
+| Secret Key | Giá trị mẫu / Hướng dẫn điền |
+| :--- | :--- |
+| `SPRING_DATASOURCE_URL` | `jdbc:mysql://localhost:3306/gym_db` *(tạm thời; sẽ cập nhật RDS Endpoint ở Phần 5.4)* |
+| `SPRING_DATASOURCE_USERNAME` | `admin` *(hoặc tên user quản trị RDS của bạn)* |
+| `SPRING_DATASOURCE_PASSWORD` | `<Mật_khẩu_DB_mạnh>` |
+| `AUTH_JWT_SECRET` | `<Chuỗi_bí_mật_ngẫu_nhiên_tối_thiểu_32_ký_tự>` |
+| `GEMINI_API_KEY` | `<API_Key_Google_Gemini_của_bạn>` |
+
+{{% notice note %}}
+Nếu bạn kích hoạt tính năng gửi email mật khẩu tạm cho lễ tân hoặc cổng thanh toán VNPay trên môi trường Cloud, có thể bổ sung thêm vào Secret này các khóa: `MAIL_DELIVERY=smtp`, `SPRING_MAIL_HOST=smtp.gmail.com`, `SPRING_MAIL_PORT=587`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD`, `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`. Nếu chưa cấu hình SMTP, ứng dụng sẽ mặc định chạy ở chế độ `MAIL_DELIVERY=console`.
+{{% /notice %}}
+
+4. Bấm **Next**, đặt **Secret name** chính xác là: **`pulsefit/production/backend`**.
+5. Bấm **Next → Next → Store**, sau đó mở lại Secret vừa tạo và **copy giá trị Secret ARN** để dùng cho bước cấu hình ECS Task Definition ở Phần 5.5.
+
+![Tạo Secret trên AWS Secrets Manager](/images/5-Workshop/5.2-Prerequisite/secrets-manager.png)

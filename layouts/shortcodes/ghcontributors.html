@@ -19,7 +19,18 @@
   }
 </style>
 <div class="ghContributors">
-  {{ $url := .Get 0 }} {{ range getJSON $url }}
+  {{ $url := .Get 0 }}
+  {{ $contributors := slice }}
+  {{ with try (resources.GetRemote $url) }}
+    {{ with .Err }}
+      {{ warnf "ghcontributors: %s" . }}
+    {{ else with .Value }}
+      {{ $contributors = . | transform.Unmarshal (dict "format" "json") }}
+    {{ else }}
+      {{ warnf "ghcontributors: no resource at %s" $url }}
+    {{ end }}
+  {{ end }}
+  {{ range $contributors }}
   <div>
     <img
       src="{{.avatar_url}}"

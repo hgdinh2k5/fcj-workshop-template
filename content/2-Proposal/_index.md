@@ -40,7 +40,7 @@ PulseFit resolves these challenges using a unified cloud-native architecture:
 
 ### 3. Solution Architecture
 
-![PulseFit AWS Architecture Diagram](content\2-Proposal\ARCHITECTURE.png)
+![PulseFit AWS Architecture Diagram](/images/2-Proposal/ARCHITECTURE.png)
 
 
 
