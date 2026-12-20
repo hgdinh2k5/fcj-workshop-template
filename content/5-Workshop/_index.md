@@ -30,9 +30,3 @@ This workshop presents the PulseFit Gym Management System and documents the proj
 ## Access PulseFit
 
 - [Open Web Admin](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login)
-
-To run the Flutter app in Chrome, open PowerShell in the project's `mobile-app` directory and run
-
-```powershell
-flutter run -d chrome --dart-define=API_BASE_URL=http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com
-```

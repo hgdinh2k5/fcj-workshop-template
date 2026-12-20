@@ -44,7 +44,7 @@ Trước khi khởi tạo cơ sở dữ liệu trong Private Subnet, bạn cần
      * **Initial database name**: **`gym_db`** *(bắt buộc trùng tên database mặc định của PulseFit)*.
 3. Bấm **Create database** và chờ 5–10 phút đến khi trạng thái chuyển thành **`Available`**.
 
-![Khởi tạo Amazon RDS MySQL trong Private Subnet](/images/5-Workshop/5.4-Database-Storage/rds-mysql.png)
+<!-- Image to add: /images/5-Workshop/5.4-Database-Storage/rds-mysql.png -->
 
 {{% notice info %}}
 **Cơ chế tạo bảng dữ liệu:** Backend `gym-api` được cấu hình `spring.jpa.hibernate.ddl-auto: update` trong `application.yml`, nên khi ECS Fargate khởi chạy lần đầu và kết nối vào `gym_db`, Hibernate sẽ tự động tạo toàn bộ bảng. Với môi trường vận hành dài hạn, khuyến nghị chuyển sang quản lý schema bằng công cụ migration có phiên bản (như Flyway/Liquibase).

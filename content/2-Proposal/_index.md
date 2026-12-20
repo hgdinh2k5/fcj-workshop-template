@@ -7,10 +7,10 @@ pre: " <b> 2. </b> "
 ---
 
 # PulseFit — Cloud-Native Smart Gym Management Platform on AWS
-## A Containerized AWS ECS Fargate Solution Integrating Web Admin, Flutter Mobile App, and AI Assistant
+## A Containerized AWS ECS Fargate Solution for Web Admin and AI Assistant
 
 ### 1. Executive Summary
-**PulseFit Gym Management System** is an end-to-end fitness center management platform built upon a **Modular Monolith** architecture using **Spring Boot 3.5 (Java 21)**, a **Thymeleaf** Web Admin portal, and a cross-platform **Flutter** mobile application. The platform serves four primary user roles: **Administrator (Admin)**, **Receptionist**, **Personal Trainer (PT)**, and **Member**.
+**PulseFit Gym Management System** is an end-to-end fitness center management platform built upon a **Modular Monolith** architecture using **Spring Boot 3.5 (Java 21)**, a **Thymeleaf** Web Admin portal. The platform serves four primary user roles: **Administrator (Admin)**, **Receptionist**, **Personal Trainer (PT)**, and **Member**.
 
 The backend service and Web Admin portal are containerized with Docker and deployed on **Amazon ECS Fargate** (`ap-southeast-2` — Sydney Region), connected to an **Aiven Cloud MySQL** database over SSL. Sensitive credentials are secured via **AWS Secrets Manager**, application telemetry is centralized in **Amazon CloudWatch Logs**, and external integrations include **Google Gemini AI** for intelligent fitness coaching and **Gmail SMTP** for automated onboarding notifications.
 
@@ -26,8 +26,7 @@ The backend service and Web Admin portal are containerized with Docker and deplo
 
 #### The Solution
 PulseFit resolves these challenges using a unified cloud-native architecture:
-* **Unified Multi-Platform Architecture:** A single backend (`gym-api`) serves both the **Web Admin** interface and **RESTful API / WebSocket** endpoints for the **Flutter Mobile App**.
-* **Dynamic 30-Second QR Check-in:** Members generate time-limited dynamic QR tokens on their mobile app (expiring every 30 seconds) for instant verification against active subscriptions.
+* **Unified Multi-Platform Architecture:** A single backend (`gym-api`) serves the **Web Admin** interface.
 * **AI Coaching & Automated Communication:** Integrates **Google Gemini AI** as a virtual fitness/nutrition advisor and **Gmail SMTP** to deliver temporary login credentials securely upon account creation.
 * **Serverless Container Deployment:** Leverages **Amazon ECR**, **Amazon ECS Fargate**, and **GitHub Actions CI/CD** to eliminate server patching and automate build-and-deploy pipelines.
 
@@ -55,7 +54,6 @@ PulseFit resolves these challenges using a unified cloud-native architecture:
 
 #### Component Design
 * **Web Admin Portal:** Spring MVC + Thymeleaf templates for Admin, Receptionist, and PT workflows (Analytics Dashboard, Packages, Members, Receptionists, Access Scan, Hold Requests).
-* **Mobile App:** Flutter application (Riverpod) supporting real-time dynamic QR codes, PT booking, body metrics tracking, and AI chat.
 * **Core API Backend:** Spring Boot `3.5.15` secured with Spring Security, stateless JWT (`jjwt 0.12.6`), and `BCrypt` password hashing.
 
 ---
@@ -64,7 +62,7 @@ PulseFit resolves these challenges using a unified cloud-native architecture:
 
 #### Implementation Phases
 1. **Requirements Analysis & Architecture Design:** Defined Use Case specifications across all 4 roles, modeled the MySQL schema, and designed the AWS container architecture.
-2. **Application Development:** Implemented Spring Boot modular backend services, Thymeleaf Admin UI, Flutter mobile screens, dynamic QR validation, and Gemini AI integration.
+2. **Application Development:** Implemented Spring Boot modular backend services, Thymeleaf Admin UI, dynamic QR validation, and Gemini AI integration.
 3. **Containerization & CI/CD Automation:** Authored a multi-stage Java 21 `Dockerfile` and configured `.github/workflows/aws-ecs-deploy.yml` for automated unit testing, ECR image push, and ECS deployment.
 4. **AWS Deployment & Optimization:** Provisioned VPC, Secrets Manager, CloudWatch, and ECS Fargate; resolved N+1 query bottlenecks and validated end-to-end cloud connectivity.
 
@@ -99,7 +97,7 @@ ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.jar"
 ### 5. Timeline & Milestones
 
 * **Month 1 (Foundation & Design):** Studied AWS core services (VPC, ECR, ECS Fargate, Secrets Manager, CloudWatch), finalized Use Case specifications, and designed the relational database schema.
-* **Month 2 (Core Development):** Developed Spring Boot REST APIs, Thymeleaf Web Admin, Flutter Mobile App, dynamic QR access control, PT booking workflows, and Gemini AI chatbot.
+* **Month 2 (Core Development):** Developed Spring Boot REST APIs, Thymeleaf Web Admin, dynamic QR access control, PT booking workflows, and Gemini AI chatbot.
 * **Month 3 (AWS Deployment & Verification):** Containerized the backend, deployed to ECS Fargate connected with Aiven Cloud MySQL, automated CI/CD with GitHub Actions, optimized N+1 queries, and finalized workshop documentation.
 
 ---
@@ -127,7 +125,6 @@ Based on actual deployment metrics in **`ap-southeast-2` (Sydney)** and observed
 | Risk | Impact | Probability | Mitigation Strategy | Contingency Plan |
 | :--- | :---: | :---: | :--- | :--- |
 | **AWS Credit Depletion / Cost Overrun** | Medium | Medium | Configure AWS Billing alerts; avoid idle NAT Gateways or Multi-AZ RDS during dev; scale ECS `Desired tasks = 0` after testing. | Release unused EIPs/volumes via Console; fall back to local Docker Compose environment. |
-| **Dynamic Public IP Change on Task Restart** | Medium | High | Retrieve current Task Public IP via ECS Console and pass via `--dart-define=API_BASE_URL` on Flutter. | Attach an Application Load Balancer (ALB) + Route 53 custom domain for production rollout. |
 | **QR Expiration Due to Client Clock Skew** | Low | Medium | Enable automatic NTP time sync on client devices and enforce UTC server timestamps (`Instant.now()`). | Provide one-tap **Refresh QR** button on Mobile and manual phone-number lookup on Web Admin. |
 | **External API / SMTP Outage** | Low | Low | Graceful fallback to `console` mail logging (`ConsoleEmailService`) and friendly error messages on Mobile UI. | Inspect generated temporary credentials directly in CloudWatch Logs (`/ecs/pulsefit-backend`). |
 
@@ -135,5 +132,5 @@ Based on actual deployment metrics in **`ap-southeast-2` (Sydney)** and observed
 
 ### 8. Expected Outcomes
 
-* **Technical Improvements:** Delivers a fully digitalized, real-time gym management workflow spanning Web Admin, Mobile App, and Cloud Backend with automated GitHub Actions CI/CD and zero-server-management Fargate runtime—ready to scale into Multi-AZ ALB + Amazon RDS for commercial production.
-* **Long-Term Value:** Establishes a reusable cloud-native reference blueprint (Spring Boot + Flutter + AWS ECS Fargate + AI integration) and well-structured documentation for future enterprise and academic software engineering projects.
+* **Technical Improvements:** Delivers a fully digitalized, real-time gym management workflow spanning Web Admin and Cloud Backend with automated GitHub Actions CI/CD and zero-server-management Fargate runtime—ready to scale into Multi-AZ ALB + Amazon RDS for commercial production.
+* **Long-Term Value:** Establishes a reusable cloud-native reference blueprint (Spring Boot + Thymeleaf + AWS ECS Fargate + AI integration) and well-structured documentation for future enterprise and academic software engineering projects.

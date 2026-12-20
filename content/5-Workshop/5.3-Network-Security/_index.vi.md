@@ -45,7 +45,7 @@ Bạn có thể tạo nhanh toàn bộ hạ tầng mạng bằng trình hướng
    * **Public Route Table** (gắn với 2 Public Subnets): phải có route `0.0.0.0/0` trỏ về **`igw-...` (Internet Gateway)**.
    * **Private Route Table** (gắn với 2 Private Subnets): phải có route `0.0.0.0/0` trỏ về **`nat-...` (NAT Gateway)** để ECS Fargate có thể kéo image từ ECR, đọc Secrets Manager và gọi ra Gmail SMTP / Gemini API.
 
-![Sơ đồ VPC Resource Map trên AWS Console](/images/5-Workshop/5.3-Network-Security/vpc-resource-map.png)
+<!-- Image to add: /images/5-Workshop/5.3-Network-Security/vpc-resource-map.png -->
 
 ---
 
@@ -80,7 +80,7 @@ Bạn có thể tạo nhanh toàn bộ hạ tầng mạng bằng trình hướng
 | **`pulsefit-ecs-sg`** | Private Subnets (ECS Fargate) | `8081` ← `pulsefit-alb-sg` |
 | **`pulsefit-rds-sg`** | Private Subnets (RDS MySQL) | `3306` ← `pulsefit-ecs-sg` |
 
-![Cấu hình Security Groups phân tầng](/images/5-Workshop/5.3-Network-Security/security-groups.png)
+<!-- Image to add: /images/5-Workshop/5.3-Network-Security/security-groups.png -->
 
 ---
 

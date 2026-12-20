@@ -41,7 +41,7 @@ Congratulations on deploying the **PulseFit Gym Management System** on **Amazon 
 3. Wait 1–2 minutes until the state changes to **`Deleted`**.
 4. Open **EC2 Console → Elastic IPs**, select the Elastic IP(s) previously attached to the NAT Gateway, and click **Actions → Release Elastic IP addresses**. *(Unassociated Elastic IPs still incur hourly charges).*
 
-![Deleting NAT Gateway and Releasing Elastic IPs](/images/5-Workshop/5.7-Cleanup/cleanup-nat-eip.png)
+<!-- Image to add: /images/5-Workshop/5.7-Cleanup/cleanup-nat-eip.png -->
 
 ##### Step 5: Delete Amazon RDS & DB Subnet Group
 1. Open **Amazon RDS Console → Databases** → select **`pulsefit-mysql-db`** → **Actions → Delete**.
@@ -54,7 +54,7 @@ Congratulations on deploying the **PulseFit Gym Management System** on **Amazon 
    * Click **Empty**, type `permanently delete`, and confirm to remove all objects first.
    * Return to the bucket list, select the bucket, and click **Delete**.
 
-![Emptying and Deleting the S3 Bucket](/images/5-Workshop/5.7-Cleanup/cleanup-s3.png)
+<!-- Image to add: /images/5-Workshop/5.7-Cleanup/cleanup-s3.png -->
 
 ##### Step 7: Delete CloudTrail, CloudWatch, Secrets Manager, IAM & VPC
 1. **CloudTrail**: Open **CloudTrail → Trails** → select `pulsefit-audit-trail` → **Delete**.
@@ -63,7 +63,7 @@ Congratulations on deploying the **PulseFit Gym Management System** on **Amazon 
 4. **IAM**: Delete the `pulsefit-github-cicd` user (or OIDC role) and `ecsTaskExecutionRole` / `ecsTaskRole` if created exclusively for this lab.
 5. **VPC**: Finally, go to **VPC Console → Your VPCs** → select **`pulsefit-vpc`** → **Actions → Delete VPC**. AWS will automatically remove the associated Subnets, Internet Gateway, Route Tables, and Security Groups.
 
-![Deleting the VPC to Complete Cleanup](/images/5-Workshop/5.7-Cleanup/cleanup-vpc.png)
+<!-- Image to add: /images/5-Workshop/5.7-Cleanup/cleanup-vpc.png -->
 
 ---
 

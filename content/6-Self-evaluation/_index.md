@@ -12,7 +12,7 @@ The First Cloud AI Journey Workforce Bootcamp internship at AWS Vietnam runs fro
 
 ## 1. Learning and achievements
 
-During the internship, I had the opportunity to apply software development knowledge to PulseFit, a gym management system. I studied the structure of its Spring Boot backend, web administration interface and Flutter application. Preparing bilingual workshop documentation helped me practice organizing instructions, selecting illustrations and reviewing consistency across languages.
+During the internship, I had the opportunity to apply software development knowledge to PulseFit, a gym management system. I studied the structure of its Spring Boot backend, web administration interface. Preparing bilingual workshop documentation helped me practice organizing instructions, selecting illustrations and reviewing consistency across languages.
 
 I also participated in the Take Ownership challenge with another team member. We used Kiro and AgentWorks to build a web shop within the 90-minute challenge. The experience highlighted the importance of clear requirements, planning and reviewing AI-generated results.
 

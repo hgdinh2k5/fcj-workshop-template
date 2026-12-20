@@ -30,9 +30,3 @@ Workshop giới thiệu hệ thống quản lý phòng gym PulseFit và trình b
 ## Truy cập PulseFit
 
 - [Mở Web Admin](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login)
-
-Để chạy ứng dụng Flutter trên Chrome, mở PowerShell trong thư mục `mobile-app` của dự án và chạy
-
-```powershell
-flutter run -d chrome --dart-define=API_BASE_URL=http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com
-```

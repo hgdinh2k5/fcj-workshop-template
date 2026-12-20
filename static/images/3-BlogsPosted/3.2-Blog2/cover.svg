@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title">
+<title id="title">Networking and Content Delivery on AWS</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142438"/><stop offset="1" stop-color="#254862"/></linearGradient></defs>
+<rect width="1200" height="560" rx="24" fill="url(#bg)"/>
+<g fill="none" stroke="#76b9d5" stroke-width="3" opacity=".7">
+<path d="M845 125L1030 205 925 365 1090 430M845 125L770 290 925 365M770 290L1030 205M925 365L1090 430"/>
+</g>
+<g fill="#ffab36" stroke="#142438" stroke-width="5">
+<circle cx="845" cy="125" r="16"/><circle cx="1030" cy="205" r="21"/><circle cx="770" cy="290" r="14"/><circle cx="925" cy="365" r="24"/><circle cx="1090" cy="430" r="15"/>
+</g>
+<rect x="66" y="100" width="62" height="7" rx="3" fill="#ffab36"/>
+<g font-family="Arial, sans-serif" fill="#fff" font-weight="700" font-size="54">
+<text x="64" y="205">Networking &amp;</text><text x="64" y="273">Content Delivery</text>
+</g>
+<text x="66" y="340" font-family="Arial, sans-serif" font-size="29" fill="#a9d8ec">on AWS</text>
+</svg>

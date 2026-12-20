@@ -12,7 +12,6 @@ pre: " <b> 5.1. </b> "
 
 Về mặt kỹ thuật, mã nguồn dự án được tổ chức theo mô hình Monorepo:
 * **`backend/gym-api` (Spring Boot `3.5.15` – Java `21`):** Đơn vị triển khai backend duy nhất chạy trên cổng **`8081`**, áp dụng kiến trúc **Modular Monolith** phân tách rõ 6 module nghiệp vụ (`auth`, `member`, `membership`, `trainer`, `booking`, `notification`) và dùng chung một cơ sở dữ liệu MySQL (`gym_db`). Bên cạnh các endpoint REST API (`/api/v1/**`), Spring Security (JWT + Session) và Swagger UI (`/swagger-ui.html`), ứng dụng còn tích hợp sẵn giao diện **Web Admin (Thymeleaf)** tại `/login` và endpoint kiểm tra sức khỏe **`/actuator/health`**.
-* **`mobile-app` (Flutter):** Ứng dụng di động dành cho Member và PT (xem lịch PT, đặt/hủy lịch tập, quét/tạo mã QR check-in động, nhận thông báo và trò chuyện với trợ lý AI **Google Gemini**).
 * **Dịch vụ tích hợp ngoại vi:** **Gmail SMTP** (gửi mật khẩu tạm thời cho tài khoản lễ tân mới tạo), **Google Gemini API** (chatbot tư vấn luyện tập) và **VNPay Sandbox** (thanh toán gói tập).
 
 ---
@@ -40,7 +39,7 @@ Sơ đồ dưới đây minh họa toàn bộ kiến trúc triển khai hệ th�
 #### 3. Giải thích luồng dữ liệu trên sơ đồ
 
 ##### Luồng 1: Yêu cầu từ người dùng (Đánh số màu cam `1` → `9`)
-1. **Bước `1` – `2` (Client):** Hội viên/PT thao tác trên **Mobile App (Flutter)** hoặc quản trị viên/lễ tân truy cập **Web Admin (Thymeleaf)** qua trình duyệt để gửi yêu cầu HTTP/HTTPS.
+1. **Bước `1` – `2` (Client):** Quản trị viên và lễ tân truy cập **Web Admin (Thymeleaf)** qua trình duyệt để sử dụng hệ thống.
 2. **Bước `3` (DNS):** **Amazon Route 53** định tuyến tên miền hệ thống tới lớp bảo vệ biên **AWS WAF**.
 3. **Bước `4` (Edge Security):** **AWS WAF** kiểm tra các rule bảo mật (Managed Rules, Rate Limit); lưu lượng hợp lệ được chuyển tiếp đến **Application Load Balancer (ALB)** nằm trong Public Subnet.
 4. **Bước `5` (Load Balancing & Access Logs):** ALB định tuyến request theo cơ chế cân bằng tải đến các **Amazon ECS Service (AWS Fargate)** nằm trong Private Subnet trên 2 Availability Zone (thuộc Auto Scaling Group), đồng thời ghi nhận Access Logs lưu vào **Amazon S3**.

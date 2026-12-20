@@ -12,7 +12,6 @@ pre: " <b> 5.1. </b> "
 
 Technically, the repository is structured as a monorepo:
 * **`backend/gym-api` (Spring Boot `3.5.15` – Java `21`):** The single deployable backend unit listening on port **`8081`**. Built as a **Modular Monolith**, it separates domain logic into six modules (`auth`, `member`, `membership`, `trainer`, `booking`, `notification`) backed by a single MySQL database (`gym_db`). Alongside REST endpoints (`/api/v1/**`), Spring Security (JWT + Session), and Swagger UI (`/swagger-ui.html`), it also serves the **Web Admin (Thymeleaf)** portal at `/login` and the health endpoint **`/actuator/health`**.
-* **`mobile-app` (Flutter):** Cross-platform mobile client for Members and Trainers (PT booking, dynamic QR check-in, in-app notifications, and **Google Gemini** AI fitness assistant).
 * **External Integrations:** **Gmail SMTP** (automated onboarding emails with temporary passwords), **Google Gemini API** (AI fitness chatbot), and **VNPay Sandbox** (membership payment gateway).
 
 ---
@@ -40,7 +39,7 @@ The diagram below illustrates the target cloud architecture for PulseFit on AWS:
 #### 3. Data & Deployment Flow Walkthrough
 
 ##### Flow 1: User Traffic Flow (Orange badges `1` → `9`)
-1. **Steps `1` – `2` (Clients):** Members/Trainers interact with the **Mobile App (Flutter)** while Admins/Developers access the **Web Admin (Thymeleaf)** portal via browser.
+1. **Steps `1` – `2` (Clients):** Admins and receptionists access the **Web Admin (Thymeleaf)** portal via browser.
 2. **Step `3` (DNS):** **Amazon Route 53** resolves the application domain and forwards requests to **AWS WAF**.
 3. **Step `4` (Edge Inspection):** **AWS WAF** inspects incoming traffic against Managed Rules and Rate-based Rules, forwarding clean traffic to the **Application Load Balancer (ALB)** in the Public Subnets.
 4. **Step `5` (Load Balancing & Access Logs):** The ALB routes traffic to **Amazon ECS Service (AWS Fargate)** tasks running in Private Subnets across two Availability Zones (managed by an Auto Scaling Group) while storing ALB access logs in **Amazon S3**.

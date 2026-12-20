@@ -7,10 +7,10 @@ pre: " <b> 2. </b> "
 ---
 
 # PulseFit — Nền Tảng Quản Lý Phòng Gym Thông Minh Trên Đám Mây AWS
-## Giải pháp Container hóa AWS ECS Fargate kết hợp Web Admin, Flutter Mobile App và Trợ lý AI
+## Giải pháp Container hóa AWS ECS Fargate kết hợp Web Admin và Trợ lý AI
 
 ### 1. Tóm tắt điều hành (Executive Summary)
-**PulseFit Gym Management System** là nền tảng quản lý vận hành phòng gym toàn diện được thiết kế theo kiến trúc **Modular Monolith** trên nền tảng **Spring Boot 3.5 (Java 21)** kết hợp ứng dụng di động đa nền tảng **Flutter** và giao diện quản trị web **Thymeleaf**. Hệ thống phục vụ 4 nhóm vai trò cốt lõi gồm **Quản trị viên (Admin)**, **Lễ tân (Receptionist)**, **Huấn luyện viên cá nhân (PT)** và **Hội viên (Member)**.
+**PulseFit Gym Management System** là nền tảng quản lý vận hành phòng gym toàn diện được thiết kế theo kiến trúc **Modular Monolith** trên nền tảng **Spring Boot 3.5 (Java 21)** kết hợp giao diện quản trị web **Thymeleaf**. Hệ thống phục vụ 4 nhóm vai trò cốt lõi gồm **Quản trị viên (Admin)**, **Lễ tân (Receptionist)**, **Huấn luyện viên cá nhân (PT)** và **Hội viên (Member)**.
 
 Toàn bộ phần Backend và Web Admin được đóng gói thành Docker Container và triển khai trên **Amazon ECS Fargate** (Region `ap-southeast-2` — Sydney), lưu trữ cơ sở dữ liệu trên **Aiven Cloud MySQL** với kết nối mã hóa SSL, bảo mật thông tin nhạy cảm bằng **AWS Secrets Manager**, giám sát tập trung qua **Amazon CloudWatch** và tích hợp **Google Gemini AI** cùng **Gmail SMTP** để tự động hóa tư vấn luyện tập và cấp phát tài khoản.
 
@@ -26,8 +26,7 @@ Toàn bộ phần Backend và Web Admin được đóng gói thành Docker Conta
 
 #### Giải pháp
 PulseFit giải quyết toàn diện các bài toán trên thông qua kiến trúc đám mây hiện đại:
-* **Quản lý tập trung & Đa nền tảng:** Một hệ thống Backend duy nhất (`gym-api`) cung cấp cả **Web Admin** cho Admin/Lễ tân/PT và **RESTful API + WebSocket** cho ứng dụng **Flutter Mobile**.
-* **Check-in bảo mật bằng QR động (Dynamic QR 30s):** Hội viên mở mã QR trên ứng dụng di động (tự động hết hạn và làm mới sau mỗi 30 giây), lễ tân hoặc cổng kiểm soát quét mã để xác thực trạng thái gói tập theo thời gian thực.
+* **Quản lý tập trung:** Một hệ thống Backend duy nhất (`gym-api`) cung cấp cả **Web Admin** cho Admin/Lễ tân/PT.
 * **Tích hợp AI & Tự động hóa:** Tích hợp **Google Gemini AI** làm trợ lý tư vấn lịch tập/dinh dưỡng cho hội viên và **Gmail SMTP** để tự động gửi mật khẩu tạm thời bảo mật khi tạo tài khoản mới.
 * **Triển khai Serverless Container trên AWS:** Sử dụng **Amazon ECR** lưu trữ image, **Amazon ECS Fargate** tự động chạy container không cần quản lý máy chủ vật lý, kết hợp **GitHub Actions CI/CD** tự động build và deploy khi có thay đổi mã nguồn.
 
@@ -55,7 +54,7 @@ PulseFit giải quyết toàn diện các bài toán trên thông qua kiến tr�
 
 #### Thiết kế thành phần (Component Design)
 * **Frontend Web Admin:** Spring MVC + Thymeleaf phục vụ quản trị viên và lễ tân (Dashboard, quản lý gói tập, hội viên, lễ tân, quét mã Check-in, duyệt bảo lưu).
-* **Mobile Client:** Ứng dụng Flutter (Riverpod state management) dành cho Hội viên & PT (Thẻ QR động, đặt lịch tập PT, theo dõi chỉ số InBody, Chat AI).
+* **Web Client:** Giao diện Thymeleaf dành cho quản trị viên và lễ tân.
 * **Backend API Core:** Spring Boot `3.5.15` bảo mật bằng Spring Security + JWT (`jjwt 0.12.6`) và mã hóa mật khẩu `BCrypt`.
 
 ---
@@ -64,7 +63,7 @@ PulseFit giải quyết toàn diện các bài toán trên thông qua kiến tr�
 
 #### Các giai đoạn triển khai
 1. **Phân tích & Thiết kế kiến trúc:** Đặc tả Use Case (Admin, Lễ tân, PT, Hội viên), thiết kế ERD cho MySQL và quy hoạch kiến trúc Modular Monolith + hạ tầng AWS.
-2. **Phát triển ứng dụng (Backend & Mobile):** Xây dựng các module Spring Boot API, giao diện Web Admin và ứng dụng Flutter Mobile; tích hợp Google Gemini AI, QR động 30s và Gmail SMTP.
+2. **Phát triển ứng dụng (Backend & Web):** Xây dựng các module Spring Boot API, giao diện Web Admin; tích hợp Google Gemini AI, QR động 30s và Gmail SMTP.
 3. **Container hóa & Tự động hóa CI/CD:** Viết multi-stage `Dockerfile` tối ưu dung lượng image Java 21, cấu hình `.github/workflows/aws-ecs-deploy.yml` tự động chạy Unit Test và đẩy image lên ECR.
 4. **Triển khai AWS & Tối ưu chi phí:** Thiết lập Secrets Manager, VPC, ECS Cluster/Service, CloudWatch Logs và thực hiện kiểm thử tải, tối ưu N+1 Query.
 
@@ -99,7 +98,7 @@ ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.jar"
 ### 5. Lịch trình & Các cột mốc (Timeline & Milestones)
 
 * **Tháng 1 (Khởi tạo & Thiết kế):** Nghiên cứu dịch vụ AWS (VPC, ECR, ECS Fargate, Secrets Manager, CloudWatch), hoàn thiện đặc tả Use Case và thiết kế cơ sở dữ liệu MySQL.
-* **Tháng 2 (Phát triển cốt lõi):** Xây dựng Backend Spring Boot, Web Admin (Thymeleaf), Mobile App (Flutter) và tích hợp các tính năng nâng cao (QR Check-in, Đặt lịch PT, Gemini Chatbot).
+* **Tháng 2 (Phát triển cốt lõi):** Xây dựng Backend Spring Boot, Web Admin (Thymeleaf) và tích hợp các tính năng nâng cao (QR Check-in, Đặt lịch PT, Gemini Chatbot).
 * **Tháng 3 (Cloud Deployment & Kiểm thử):** Đóng gói Docker, thiết lập AWS ECS Fargate + Aiven Cloud MySQL, cấu hình GitHub Actions CI/CD, tối ưu hiệu năng (N+1 Query), kiểm thử bảo mật và hoàn thiện báo cáo Workshop.
 
 ---
@@ -127,7 +126,6 @@ Dựa trên cấu hình thực tế tại Region `ap-southeast-2` (Sydney) và d
 | Rủi ro | Mức độ ảnh hưởng | Xác suất | Chiến lược giảm thiểu (Mitigation) | Kế hoạch dự phòng (Contingency) |
 | :--- | :---: | :---: | :--- | :--- |
 | **Vượt ngân sách / Hao hụt Credit AWS** | Trung bình | Trung bình | Cài đặt AWS Budgets cảnh báo chi phí; không tạo NAT Gateway hay RDS Multi-AZ khi chỉ demo; đặt ECS `Desired tasks = 0` sau khi kiểm thử. | Dùng CloudShell/Console thu hồi tài nguyên dư thừa ngay lập tức; chạy dự phòng tại Local Docker. |
-| **Thay đổi Public IP khi Restart Task** | Trung bình | Cao | Theo dõi IP mới qua ECS Task Details hoặc dùng đường dẫn biến môi trường `--dart-define=API_BASE_URL=...` trên Flutter. | Tích hợp Application Load Balancer (ALB) + Route 53 khi đưa lên môi trường Production thương mại. |
 | **Lệch thời gian khiến mã QR báo hết hạn** | Thấp | Trung bình | Đồng bộ giờ hệ thống (NTP) trên thiết bị và dùng chuẩn timestamp UTC (`Instant.now()`) từ Backend. | Cho phép người dùng bấm nút **Làm mới (Refresh)** hoặc lễ tân hỗ trợ check-in bằng SĐT. |
 | **Gián đoạn kết nối API Gemini / SMTP** | Thấp | Thấp | Tách biệt cơ chế gửi mail (`console` fallback khi thiếu SMTP) và xử lý exception mượt mà trên App. | Xem mật khẩu tạm trực tiếp trên CloudWatch Logs (`/ecs/pulsefit-backend`). |
 

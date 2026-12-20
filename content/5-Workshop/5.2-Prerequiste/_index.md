@@ -15,7 +15,7 @@ Before provisioning the AWS infrastructure for **PulseFit**, prepare the followi
   * [Git](https://git-scm.com/)
   * [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) (configured via `aws configure`)
   * [Docker Desktop](https://www.docker.com/products/docker-desktop/) (running locally to build images)
-  * **JDK 21** and **Flutter SDK** *(only required if you plan to run local builds or test the Flutter mobile app)*
+ * **JDK 21**
 
 Verify your local toolchain:
 
@@ -106,7 +106,7 @@ This role grants the running container permissions to interact with Amazon S3.
 }
 ```
 
-![Creating IAM Roles for ECS](/images/5-Workshop/5.2-Prerequisite/iam-roles.png)
+<!-- Image to add: /images/5-Workshop/5.2-Prerequisite/iam-roles.png -->
 
 ##### Step 3.3: Configure GitHub Actions CI/CD Permissions
 To allow `.github/workflows/aws-ecs-deploy.yml` to push images to ECR and deploy updates to ECS:
@@ -184,4 +184,4 @@ If you enable real email delivery for receptionist onboarding or VNPay payments 
 4. Click **Next**, set **Secret name** to **`pulsefit/production/backend`**.
 5. Click **Next → Next → Store**, then open the newly created secret and **copy its Secret ARN** for the ECS Task Definition setup in Section 5.5.
 
-![Storing Secret in AWS Secrets Manager](/images/5-Workshop/5.2-Prerequisite/secrets-manager.png)
+<!-- Image to add: /images/5-Workshop/5.2-Prerequisite/secrets-manager.png -->

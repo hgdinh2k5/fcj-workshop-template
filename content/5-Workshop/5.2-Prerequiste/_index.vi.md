@@ -15,7 +15,7 @@ Trước khi bắt đầu triển khai hạ tầng AWS cho **PulseFit**, bạn c
   * [Git](https://git-scm.com/)
   * [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) (đã cấu hình `aws configure` với tài khoản của bạn)
   * [Docker Desktop](https://www.docker.com/products/docker-desktop/) (đang chạy để build Docker image)
-  * **JDK 21** và **Flutter SDK** *(chỉ cần thiết nếu bạn muốn biên dịch và chạy kiểm thử ứng dụng Flutter ở bước cuối)*
+ * **JDK 21**
 
 Kiểm tra nhanh phiên bản công cụ trên PowerShell / Terminal:
 
@@ -106,7 +106,7 @@ Role này cấp quyền cho chính code Java bên trong container tương tác v
 }
 ```
 
-![Cấu hình IAM Roles cho ECS](/images/5-Workshop/5.2-Prerequisite/iam-roles.png)
+<!-- Image to add: /images/5-Workshop/5.2-Prerequisite/iam-roles.png -->
 
 ##### Bước 3.3: Tạo quyền triển khai cho GitHub Actions CI/CD
 Để workflow `.github/workflows/aws-ecs-deploy.yml` đẩy được image lên ECR và cập nhật ECS Service:
@@ -184,4 +184,4 @@ Nếu bạn kích hoạt tính năng gửi email mật khẩu tạm cho lễ tâ
 4. Bấm **Next**, đặt **Secret name** chính xác là: **`pulsefit/production/backend`**.
 5. Bấm **Next → Next → Store**, sau đó mở lại Secret vừa tạo và **copy giá trị Secret ARN** để dùng cho bước cấu hình ECS Task Definition ở Phần 5.5.
 
-![Tạo Secret trên AWS Secrets Manager](/images/5-Workshop/5.2-Prerequisite/secrets-manager.png)
+<!-- Image to add: /images/5-Workshop/5.2-Prerequisite/secrets-manager.png -->

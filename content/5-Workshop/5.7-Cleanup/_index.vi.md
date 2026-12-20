@@ -41,7 +41,7 @@ Chúc mừng bạn đã hoàn thành quá trình triển khai **PulseFit Gym Man
 3. **Chờ 1–2 phút** đến khi trạng thái chuyển hẳn sang **`Deleted`**.
 4. Mở **EC2 Console → Elastic IPs** → chọn các địa chỉ Elastic IP từng gắn với NAT Gateway → **Actions → Release Elastic IP addresses**. *(Nếu không Release, Elastic IP nhàn rỗi vẫn bị tính phí theo giờ).*
 
-![Xóa NAT Gateway và giải phóng Elastic IP](/images/5-Workshop/5.7-Cleanup/cleanup-nat-eip.png)
+<!-- Image to add: /images/5-Workshop/5.7-Cleanup/cleanup-nat-eip.png -->
 
 ##### Bước 5: Xóa Amazon RDS & DB Subnet Group
 1. Mở **Amazon RDS Console → Databases** → chọn **`pulsefit-mysql-db`** → **Actions → Delete**.
@@ -54,7 +54,7 @@ Chúc mừng bạn đã hoàn thành quá trình triển khai **PulseFit Gym Man
    * Bấm **Empty** → nhập `permanently delete` → **Empty** để xóa sạch toàn bộ object bên trong trước.
    * Quay lại danh sách bucket, chọn lại bucket đó → bấm **Delete**.
 
-![Làm rỗng và xóa S3 Bucket](/images/5-Workshop/5.7-Cleanup/cleanup-s3.png)
+<!-- Image to add: /images/5-Workshop/5.7-Cleanup/cleanup-s3.png -->
 
 ##### Bước 7: Xóa CloudTrail, CloudWatch, Secrets Manager, IAM & VPC
 1. **CloudTrail**: Vào **CloudTrail → Trails** → chọn `pulsefit-audit-trail` → **Delete**.
@@ -63,7 +63,7 @@ Chúc mừng bạn đã hoàn thành quá trình triển khai **PulseFit Gym Man
 4. **IAM**: Xóa user `pulsefit-github-cicd` (hoặc OIDC role) và các role `ecsTaskExecutionRole` / `ecsTaskRole` nếu chỉ tạo phục vụ riêng bài lab này.
 5. **VPC**: Cuối cùng, vào **VPC Console → Your VPCs** → chọn **`pulsefit-vpc`** → **Actions → Delete VPC**. AWS sẽ tự động dọn dẹp đồng thời các Subnets, Internet Gateway, Route Tables và Security Groups thuộc VPC này.
 
-![Xóa VPC hoàn tất dọn dẹp tài nguyên](/images/5-Workshop/5.7-Cleanup/cleanup-vpc.png)
+<!-- Image to add: /images/5-Workshop/5.7-Cleanup/cleanup-vpc.png -->
 
 ---
 

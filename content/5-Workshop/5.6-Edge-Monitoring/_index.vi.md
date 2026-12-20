@@ -22,7 +22,7 @@ pre: " <b> 5.6. </b> "
      * Tạo **Rate-based rule** đặt tên `pulsefit-rate-limit`, đặt ngưỡng giới hạn (ví dụ **`500` requests trong 5 phút** trên mỗi IP), Action: **`Block`** để chống vét cạn mật khẩu (`/login`, `/api/v1/auth/login`) và DDoS nhẹ.
 6. Bấm **Next → Create web ACL**.
 
-![Cấu hình AWS WAF Web ACL gắn vào ALB](/images/5-Workshop/5.6-Edge-Monitoring/aws-waf.png)
+<!-- Image to add: /images/5-Workshop/5.6-Edge-Monitoring/aws-waf.png -->
 
 ---
 
@@ -62,7 +62,7 @@ Nếu bạn không sử dụng tên miền riêng trong bài thực hành này, 
 3. Tại **Storage location**, chọn **`Use existing S3 bucket`** và trỏ vào bucket **`pulsefit-logs-assets-<YOUR_SUFFIX>`** đã tạo ở Phần 5.4.
 4. Giữ **Management events** (Read & Write) và bấm **Create trail** để ghi nhận toàn bộ lịch sử thao tác API trên tài khoản AWS.
 
-![CloudWatch Logs và CloudTrail](/images/5-Workshop/5.6-Edge-Monitoring/cloudwatch-cloudtrail.png)
+<!-- Image to add: /images/5-Workshop/5.6-Edge-Monitoring/cloudwatch-cloudtrail.png -->
 
 ---
 
@@ -73,7 +73,7 @@ Nếu bạn không sử dụng tên miền riêng trong bài thực hành này, 
    * Đặt tên: `pulsefit-monthly-budget`.
    * Nhập ngân sách tháng (ví dụ **`$10.00`**) và thêm **Alert threshold** tại `80%` chi phí thực tế (gửi cảnh báo về email của bạn ngay khi gần chạm ngưỡng).
 
-![Thiết lập cảnh báo chi phí trên AWS Budgets](/images/5-Workshop/5.6-Edge-Monitoring/aws-budgets.png)
+<!-- Image to add: /images/5-Workshop/5.6-Edge-Monitoring/aws-budgets.png -->
 
 ---
 
@@ -95,17 +95,7 @@ Mở trình duyệt truy cập:
 * **Web Admin Portal**: [http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login) *(đăng nhập quản trị viên, kiểm tra quản lý hội viên, lễ tân, quét QR check-in)*.
 * **Swagger UI**: [http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/swagger-ui.html](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/swagger-ui.html) *(kiểm tra danh sách tài liệu API v1)*.
 
-##### 5.3. Kết nối ứng dụng Flutter Mobile (`mobile-app`) lên AWS
-Từ thư mục `mobile-app` trên máy cá nhân, truyền endpoint AWS qua `--dart-define`:
-
-```powershell
-cd mobile-app
-flutter pub get
-flutter run --dart-define=API_BASE_URL=http://<ENDPOINT>
-```
-Kiểm tra các luồng thực tế trên ứng dụng: đăng nhập tài khoản Member/PT (JWT), mở mã QR động 30s, đặt lịch tập với PT và trò chuyện với Chatbot Gemini AI.
-
-##### 5.4. Kiểm thử khả năng chặn tấn công của AWS WAF
+##### 5.3. Kiểm thử khả năng chặn tấn công của AWS WAF
 Gửi thử một request chứa chuỗi SQL Injection giả lập tới hệ thống:
 
 ```powershell
@@ -113,4 +103,4 @@ curl -i "http://<ENDPOINT>/api/v1/auth/login?username=admin'%20OR%20'1'='1"
 ```
 Nếu cấu hình WAF hoạt động chính xác, hệ thống sẽ chặn ngay tại lớp biên và trả về mã **`HTTP/1.1 403 Forbidden`**.
 
-![Kiểm thử thành công Web Admin, Mobile App và WAF](/images/5-Workshop/5.6-Edge-Monitoring/e2e-verification.png)
+<!-- Image to add: /images/5-Workshop/5.6-Edge-Monitoring/e2e-verification.png -->

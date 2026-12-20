@@ -12,7 +12,7 @@ Chương trình thực tập First Cloud AI Journey Workforce Bootcamp tại AWS
 
 ## 1. Kết quả và quá trình học tập
 
-Trong quá trình thực tập, em có cơ hội vận dụng kiến thức phát triển phần mềm vào dự án PulseFit, hệ thống quản lý phòng gym. Em tìm hiểu cách tổ chức ứng dụng gồm backend Spring Boot, giao diện quản trị web và ứng dụng Flutter. Qua việc biên soạn tài liệu Workshop song ngữ, em rèn luyện cách trình bày các bước thực hiện, sắp xếp hình minh họa và rà soát tính nhất quán giữa hai bản ngôn ngữ.
+Trong quá trình thực tập, em có cơ hội vận dụng kiến thức phát triển phần mềm vào dự án PulseFit, hệ thống quản lý phòng gym. Em tìm hiểu cách tổ chức ứng dụng gồm backend Spring Boot, giao diện quản trị web. Qua việc biên soạn tài liệu Workshop song ngữ, em rèn luyện cách trình bày các bước thực hiện, sắp xếp hình minh họa và rà soát tính nhất quán giữa hai bản ngôn ngữ.
 
 Em cũng tham gia thử thách Take Ownership cùng một thành viên khác. Nhóm sử dụng Kiro và AgentWorks để xây dựng cửa hàng web trong giới hạn 90 phút. Trải nghiệm này giúp em hiểu giá trị của việc làm rõ yêu cầu, theo dõi kế hoạch và kiểm tra kết quả do AI tạo ra.
 

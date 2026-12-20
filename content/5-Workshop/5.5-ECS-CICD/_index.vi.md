@@ -180,7 +180,7 @@ docker push <AWS_ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/pulsefit-backe
    * **Service auto scaling** *(khớp khối Auto Scaling Group trên sơ đồ)*: Bật *Use service auto scaling*, đặt Minimum tasks = `1` (hoặc `2`), Maximum tasks = `4`, chính sách Target tracking theo **`ECSServiceAverageCPUUtilization`** tại ngưỡng **`70%`**.
 3. Bấm **Create** và chờ 2–3 phút đến khi ECS Task báo **`Running`** và Target Group báo **`Healthy`**.
 
-![ECS Fargate Service đang chạy ổn định](/images/5-Workshop/5.5-ECS-CICD/ecs-service-running.png)
+<!-- Image to add: /images/5-Workshop/5.5-ECS-CICD/ecs-service-running.png -->
 
 ---
 
@@ -210,4 +210,4 @@ Trên GitHub Repository mã nguồn (`gym-management-system`), vào **Settings �
 ##### Kiểm thử Pipeline CI/CD
 Vào tab **Actions → Deploy to Amazon ECS → Run workflow** (hoặc đẩy một commit thay đổi nhỏ trong `backend/gym-api/`) để quan sát cả 2 job `Verify Code & Unit Tests` và `Build, Push to ECR & Deploy to ECS` hoàn tất màu xanh.
 
-![GitHub Actions CI/CD hoàn tất triển khai lên ECS](/images/5-Workshop/5.5-ECS-CICD/github-actions-cicd.png)
+<!-- Image to add: /images/5-Workshop/5.5-ECS-CICD/github-actions-cicd.png -->

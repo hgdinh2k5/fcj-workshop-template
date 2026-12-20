@@ -45,7 +45,7 @@ Use the **VPC and more** wizard to provision the entire network topology cleanly
    * **Public Route Table** (associated with both Public Subnets): routes `0.0.0.0/0` to **`igw-...` (Internet Gateway)**.
    * **Private Route Table** (associated with both Private Subnets): routes `0.0.0.0/0` to **`nat-...` (NAT Gateway)** so ECS Fargate tasks can pull images from ECR, reach Secrets Manager, and call Gmail SMTP / Gemini API.
 
-![VPC Resource Map in AWS Console](/images/5-Workshop/5.3-Network-Security/vpc-resource-map.png)
+<!-- Image to add: /images/5-Workshop/5.3-Network-Security/vpc-resource-map.png -->
 
 ---
 
@@ -80,7 +80,7 @@ To enforce defense-in-depth, create three chained Security Groups so public traf
 | **`pulsefit-ecs-sg`** | Private Subnets (ECS Fargate) | `8081` ← `pulsefit-alb-sg` |
 | **`pulsefit-rds-sg`** | Private Subnets (RDS MySQL) | `3306` ← `pulsefit-ecs-sg` |
 
-![Tiered Security Groups Configuration](/images/5-Workshop/5.3-Network-Security/security-groups.png)
+<!-- Image to add: /images/5-Workshop/5.3-Network-Security/security-groups.png -->
 
 ---
 

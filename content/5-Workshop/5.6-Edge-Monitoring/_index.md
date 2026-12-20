@@ -22,7 +22,7 @@ To filter application-layer attacks (SQL Injection, XSS, request floods) before 
      * Create a **Rate-based rule** named `pulsefit-rate-limit` (e.g., **`500` requests per 5-minute window** per IP, Action: **`Block`**) to mitigate brute-force attempts on `/login` and `/api/v1/auth/login`.
 6. Click **Next → Create web ACL**.
 
-![AWS WAF Web ACL Associated with ALB](/images/5-Workshop/5.6-Edge-Monitoring/aws-waf.png)
+<!-- Image to add: /images/5-Workshop/5.6-Edge-Monitoring/aws-waf.png -->
 
 ---
 
@@ -62,7 +62,7 @@ If you are not using a custom domain during this lab, skip Route 53 and connect 
 3. Under **Storage location**, select **`Use existing S3 bucket`** and choose **`pulsefit-logs-assets-<YOUR_SUFFIX>`** created in Section 5.4.
 4. Keep **Management events** (Read & Write) enabled and click **Create trail**.
 
-![CloudWatch Logs and CloudTrail Setup](/images/5-Workshop/5.6-Edge-Monitoring/cloudwatch-cloudtrail.png)
+<!-- Image to add: /images/5-Workshop/5.6-Edge-Monitoring/cloudwatch-cloudtrail.png -->
 
 ---
 
@@ -73,7 +73,7 @@ If you are not using a custom domain during this lab, skip Route 53 and connect 
    * Name: `pulsefit-monthly-budget`.
    * Set a monthly threshold (e.g., **`$10.00`**) with an **Alert threshold** at `80%` of actual spend sent to your email.
 
-![AWS Budgets Alert Configuration](/images/5-Workshop/5.6-Edge-Monitoring/aws-budgets.png)
+<!-- Image to add: /images/5-Workshop/5.6-Edge-Monitoring/aws-budgets.png -->
 
 ---
 
@@ -95,17 +95,7 @@ Open in your browser:
 * **Web Admin Portal**: [http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/login) *(test admin/receptionist login, member management, and dynamic QR check-in)*.
 * **Swagger UI**: [http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/swagger-ui.html](http://pulsefit-alb-607758148.ap-southeast-2.elb.amazonaws.com/swagger-ui.html) *(verify REST API v1 documentation)*.
 
-##### 5.3. Connect the Flutter Mobile App (`mobile-app`) to AWS
-From `mobile-app/` on your workstation, pass the AWS endpoint via `--dart-define`:
-
-```powershell
-cd mobile-app
-flutter pub get
-flutter run --dart-define=API_BASE_URL=http://<ENDPOINT>
-```
-Verify key end-to-end workflows: JWT login (Member/PT), 30-second dynamic QR code generation, PT session booking, and the Gemini AI fitness chatbot.
-
-##### 5.4. Verify AWS WAF Blocking Behavior
+##### 5.3. Verify AWS WAF Blocking Behavior
 Send a simulated SQL Injection payload:
 
 ```powershell
@@ -113,4 +103,4 @@ curl -i "http://<ENDPOINT>/api/v1/auth/login?username=admin'%20OR%20'1'='1"
 ```
 AWS WAF blocks the request at the edge and returns **`HTTP/1.1 403 Forbidden`**.
 
-![End-to-End Verification of Web Admin, Mobile App, and WAF](/images/5-Workshop/5.6-Edge-Monitoring/e2e-verification.png)
+<!-- Image to add: /images/5-Workshop/5.6-Edge-Monitoring/e2e-verification.png -->

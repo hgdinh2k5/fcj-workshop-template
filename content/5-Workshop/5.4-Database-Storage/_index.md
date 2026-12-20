@@ -44,7 +44,7 @@ Before provisioning RDS inside the Private Subnets, create a dedicated DB Subnet
      * **Initial database name**: **`gym_db`** *(must match PulseFit's expected database name)*.
 3. Click **Create database** and wait 5–10 minutes until its status becomes **`Available`**.
 
-![Provisioning Amazon RDS MySQL in Private Subnets](/images/5-Workshop/5.4-Database-Storage/rds-mysql.png)
+<!-- Image to add: /images/5-Workshop/5.4-Database-Storage/rds-mysql.png -->
 
 {{% notice info %}}
 **Schema Initialization:** The `gym-api` backend uses `spring.jpa.hibernate.ddl-auto: update` in `application.yml`, so Hibernate automatically creates all required tables on first startup against `gym_db`. For long-term production deployments, migrating to versioned schema migrations (e.g., Flyway or Liquibase) is recommended.

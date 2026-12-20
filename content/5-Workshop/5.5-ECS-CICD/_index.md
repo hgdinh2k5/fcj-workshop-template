@@ -180,7 +180,7 @@ docker push <AWS_ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/pulsefit-backe
    * **Service auto scaling** *(matches the Auto Scaling Group in the diagram)*: Enable *Use service auto scaling*, Min tasks = `1` (or `2`), Max tasks = `4`, Target tracking policy on **`ECSServiceAverageCPUUtilization`** at **`70%`**.
 3. Click **Create** and wait 2–3 minutes until the task status reaches **`Running`** and the target shows **`Healthy`**.
 
-![ECS Fargate Service Running](/images/5-Workshop/5.5-ECS-CICD/ecs-service-running.png)
+<!-- Image to add: /images/5-Workshop/5.5-ECS-CICD/ecs-service-running.png -->
 
 ---
 
@@ -210,4 +210,4 @@ In your GitHub repository (`gym-management-system`), open **Settings → Secrets
 ##### Verify the CI/CD Pipeline
 Go to **Actions → Deploy to Amazon ECS → Run workflow** (or push a small commit under `backend/gym-api/`) and verify that both jobs turn green and deploy the updated task revision.
 
-![GitHub Actions CI/CD Deployment Success](/images/5-Workshop/5.5-ECS-CICD/github-actions-cicd.png)
+<!-- Image to add: /images/5-Workshop/5.5-ECS-CICD/github-actions-cicd.png -->
